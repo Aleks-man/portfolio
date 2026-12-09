@@ -16,7 +16,7 @@ h1 {
   max-width: 940px;
   font-size: var(--heading-xl);
   font-weight: 760;
-  line-height: 0.94;
+  line-height: var(--leading-display);
   letter-spacing: -0.055em;
 }
 
@@ -24,7 +24,7 @@ h2 {
   color: var(--ink);
   font-size: var(--heading-md);
   font-weight: 720;
-  line-height: 0.98;
+  line-height: var(--leading-heading);
   letter-spacing: -0.045em;
 }
 

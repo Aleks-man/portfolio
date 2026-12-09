@@ -11,7 +11,6 @@
 .services-page__intro h1 {
   max-width: 1040px;
   color: var(--ink);
-  font-size: var(--heading-xl);
 }
 
 .services-page__lead {
@@ -82,7 +81,7 @@
 
 .service-deliverables > p {
   color: var(--ink);
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-size: var(--heading-sm);
   font-weight: 720;
   line-height: 1.15;
   letter-spacing: -0.035em;
@@ -185,7 +184,7 @@
 }
 
 .service-offer__copy h2 {
-  font-size: clamp(1.75rem, 3.2vw, 3.1rem);
+  font-size: var(--heading-card);
 }
 
 .service-offer__copy p {
@@ -318,8 +317,6 @@
 
   .service-offer__copy h2 {
     align-self: center;
-    font-size: clamp(1.55rem, 6.6vw, 1.8rem);
-    line-height: 1.08;
   }
 
   .service-offer__copy p {

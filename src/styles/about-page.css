@@ -23,7 +23,6 @@
 .about-page__headline h1 {
   max-width: 880px;
   color: var(--ink);
-  font-size: var(--heading-xl);
 }
 
 .about-page__portrait {

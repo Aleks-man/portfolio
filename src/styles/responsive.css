@@ -65,7 +65,6 @@
 @media (max-width: 820px) {
   :root {
     --page-intro-y: 32px;
-    --heading-xl: clamp(2.2rem, 6.6vw, 2.8rem);
   }
 
   .hero__content,
@@ -79,16 +78,6 @@
   .hero__content {
     padding: var(--page-intro-y) 0 40px;
     gap: 46px;
-  }
-
-  .hero h1,
-  .projects-page__intro h1,
-  .services-page__intro h1,
-  .about-page__headline h1,
-  .project-detail__heading h1,
-  h2 {
-    font-size: var(--heading-xl);
-    line-height: 1.04;
   }
 
   .hero__lead {

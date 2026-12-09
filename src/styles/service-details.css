@@ -16,7 +16,6 @@
 .service-area__copy h2 {
   max-width: 850px;
   margin-top: 14px;
-  font-size: clamp(2rem, 4vw, 3.7rem);
 }
 
 .service-area__copy > p:not(.section__kicker) {
@@ -96,7 +95,6 @@
   max-width: 760px;
   margin-top: 14px;
   color: inherit;
-  font-size: clamp(2rem, 4vw, 3.7rem);
 }
 
 .service-start__copy > p:last-of-type {
@@ -160,7 +158,6 @@
 .services-faq__heading h2 {
   max-width: 520px;
   margin-top: 14px;
-  font-size: clamp(2rem, 4vw, 3.7rem);
 }
 
 .services-faq__heading > p:last-child {
@@ -288,10 +285,6 @@
   margin-bottom: 28px;
 }
 
-.individual-tasks__heading h2 {
-  font-size: clamp(2rem, 4vw, 3.7rem);
-}
-
 .individual-tasks__list {
   margin: 0;
   padding: 0;
@@ -361,7 +354,6 @@
 
 .service-support__heading h2 {
   max-width: 900px;
-  font-size: clamp(2rem, 4vw, 3.7rem);
 }
 
 .service-support__cards {
@@ -381,7 +373,7 @@
 }
 
 .service-support__card h3 {
-  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-size: var(--heading-sm);
 }
 
 .service-support__card > p {
