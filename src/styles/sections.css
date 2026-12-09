@@ -27,6 +27,7 @@
 .contact {
   width: var(--container);
   margin: 0 auto;
+  scroll-margin-top: 98px;
 }
 
 .section {
@@ -102,6 +103,17 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+.tags > span {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
 .disclosure-content {
   display: grid;
   grid-template-rows: 0fr;

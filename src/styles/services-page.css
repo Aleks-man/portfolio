@@ -109,7 +109,7 @@
   line-height: 1.45;
 }
 
-.service-deliverables li:last-child {
+.service-deliverables li:nth-last-child(-n + 2) {
   border-bottom: 0;
 }
 
@@ -312,8 +312,19 @@
     border-radius: var(--radius-sm);
   }
 
+  .service-offer__copy {
+    display: contents;
+  }
+
   .service-offer__copy h2 {
-    font-size: clamp(1.55rem, 8vw, 2rem);
+    align-self: center;
+    font-size: clamp(1.55rem, 6.6vw, 1.8rem);
+    line-height: 1.08;
+  }
+
+  .service-offer__copy p {
+    grid-column: 1 / -1;
+    margin-top: 0;
   }
 
   .service-offer__includes ul {

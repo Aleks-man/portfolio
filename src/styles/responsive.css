@@ -88,7 +88,7 @@
   .project-detail__heading h1,
   h2 {
     font-size: var(--heading-xl);
-    line-height: 0.93;
+    line-height: 1.04;
   }
 
   .hero__lead {
@@ -299,11 +299,5 @@
   .api-card strong {
     font-size: 0.78rem;
   }
-
-  .contact {
-    padding-right: 18px;
-    padding-left: 18px;
-  }
-
 }
 
