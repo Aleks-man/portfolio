@@ -411,8 +411,7 @@
     grid-column: auto;
   }
 
-  .project-case__body,
-  .project-case--featured .project-case__body {
+  .project-case .project-case__body {
     padding: 24px;
   }
 }
