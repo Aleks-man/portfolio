@@ -455,3 +455,144 @@
     transition: none;
   }
 }
+
+.project-case__features {
+  margin: 18px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.project-case__features li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.project-case__features li::before {
+  content: '';
+  position: absolute;
+  top: .55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.home-start__lead {
+  max-width: 660px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+.home-start__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-start__option {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.home-start__option > p {
+  margin: 14px 0 28px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+.home-start__option dl {
+  margin: auto 0 0;
+  padding-top: 20px;
+  display: grid;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.home-start__option dt {
+  color: var(--muted-2);
+  font-size: var(--text-xs);
+}
+
+.home-start__option dd {
+  margin: 5px 0 0;
+  color: var(--teal-dark);
+  font-size: var(--heading-sm);
+  font-weight: 720;
+  line-height: 1.3;
+}
+
+.home-start__terms {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.65;
+}
+
+.home-start__next {
+  margin-top: 32px;
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-top: 1px solid var(--line-warm);
+}
+
+.home-start__next > p {
+  max-width: 460px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.home-start__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+}
+
+.home-start__actions svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .home-start__next {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-start__options {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-start__option dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-start__option dd {
+    font-size: 1.1rem;
+  }
+
+  .home-start__actions .button {
+    width: 100%;
+    padding: 12px 18px;
+    text-align: center;
+  }
+}
