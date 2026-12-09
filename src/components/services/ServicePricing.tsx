@@ -18,7 +18,7 @@ export function ServicePricing({ pricing }: ServicePricingProps) {
       <div className="service-pricing__list">
         {pricing.items.map((item, index) => (
           <article className="service-pricing__item" key={item.title}>
-            <span className="service-pricing__number">0{index + 1}</span>
+            <span className="service-pricing__number">{index + 1}</span>
             <div className="service-pricing__service">
               <h3>{item.title}</h3>
               <p>{item.description}</p>

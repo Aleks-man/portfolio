@@ -26,7 +26,7 @@ export function ProcessSection({ process }: ProcessSectionProps) {
 
           return (
             <article className="process-card" key={step.id}>
-              <div className="process-card__index">0{index + 1}</div>
+              <div className="process-card__index">{index + 1}</div>
               <Icon size={24} aria-hidden="true" />
               <h3>{step.title}</h3>
               <p>{step.text}</p>

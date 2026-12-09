@@ -357,22 +357,22 @@ export const englishContent = {
       principlesTitle: "Thoughtful development without unnecessary complexity.",
       principles: [
         {
-          number: "01",
+          number: "1",
           title: "The task comes first",
           text: "I define the goal, audience, and key usage scenarios before adding features or choosing technologies.",
         },
         {
-          number: "02",
+          number: "2",
           title: "Clear stages",
           text: "I agree on the scope and sequence of work in advance and regularly share progress along the way.",
         },
         {
-          number: "03",
+          number: "3",
           title: "One complete product",
           text: "I design the interface, backend, data, and integrations as parts of one connected system.",
         },
         {
-          number: "04",
+          number: "4",
           title: "Quality in the details",
           text: "I refine the mobile experience, performance, loading and error states, and overall usability.",
         },
