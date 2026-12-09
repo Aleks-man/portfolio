@@ -60,7 +60,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             />
             <div className="project-case__body">
               <div className="project-case__meta">
-                <span>0{index + 1}</span>
+                <span>{index + 1}</span>
                 <span>{project.type}</span>
                 <span>{project.status}</span>
               </div>

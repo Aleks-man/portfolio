@@ -152,7 +152,7 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
         </section>
 
         <section className="project-detail__gallery" aria-label={projects.page.galleryLabel}>
-          <div className="project-detail__gallery-head"><p className="section__kicker">{projects.page.galleryLabel}</p><span>{String(project.gallery.length).padStart(2, '0')}</span></div>
+          <div className="project-detail__gallery-head"><p className="section__kicker">{projects.page.galleryLabel}</p><span>{project.gallery.length}</span></div>
           {project.gallery.map((image, index) => (
             <figure key={image.src}>
               <button

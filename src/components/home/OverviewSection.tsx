@@ -30,7 +30,7 @@ export function OverviewSection({ overview }: OverviewSectionProps) {
                 onClick={() => disclosures.toggleItem(index)}
               >
                 <span className="overview-list__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
+                  {index + 1}
                 </span>
                 <span className="overview-list__title">{service.title}</span>
                 <span className="overview-list__toggle" aria-hidden="true" />
