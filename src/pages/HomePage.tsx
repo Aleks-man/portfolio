@@ -1,3 +1,4 @@
+import { HomeStartSection } from '../components/home/HomeStartSection'
 import { HeroSection } from '../components/home/HeroSection'
 import { HomeAboutSection } from '../components/home/HomeAboutSection'
 import { OverviewSection } from '../components/home/OverviewSection'
@@ -18,9 +19,14 @@ export function HomePage({ portfolio }: HomePageProps) {
       <section className="hero" id="top">
         <HeroSection hero={portfolio.hero} telegramHref={portfolio.contact.telegramHref} />
       </section>
+      <ProjectsSection projects={portfolio.projects} />
       <OverviewSection overview={portfolio.overview} />
       <HomeAboutSection about={portfolio.homeAbout} />
-      <ProjectsSection projects={portfolio.projects} />
+      <HomeStartSection
+        start={portfolio.homeStart}
+        pricing={portfolio.servicesPage.pricing}
+        telegramHref={portfolio.contact.telegramHref}
+      />
     </>
   )
 }

@@ -20,7 +20,7 @@ export const englishContent = {
       clientNote: "I work with individuals, sole proprietors, and companies. Cash and bank transfer payments.",
       eyebrow: "End-to-end web development",
       title: "I build websites and web applications for business.",
-      lead: "For companies, entrepreneurs, and independent professionals — from a simple business website to a complete online service.",
+      lead: "I help you present your services, receive enquiries, and automate daily work — from a business website to an online service with customer accounts.",
       primaryAction: "Discuss a project",
       secondaryAction: "View projects",
       responseNote: "I'm available — I reply within one business day",
@@ -79,6 +79,15 @@ export const englishContent = {
         },
       ],
     },
+    homeStart: {
+      kicker: "Budget and next steps",
+      title: "What could your project cost?",
+      lead: "Starting estimates for common project types. We agree on the exact cost and timeline after discussing the scope.",
+      action: "Get a project estimate",
+      servicesAction: "All services and terms",
+      hint: "Tell me about your business and what the website should do. You do not need a technical specification to get started.",
+      message: "Hi! I would like to discuss a website and get an estimate. My business: … The website should: …",
+    },
     homeAbout: {
       kicker: "About me",
       title: "One specialist responsible for the product as a whole.",
@@ -118,19 +127,19 @@ export const englishContent = {
           {
             title: "Landing page or small business site",
             description: "A focused one-page website for a service, professional, campaign, or new business direction.",
-            price: "from ₽20,000",
+            price: "from ₽15,000",
             timeline: "2–5 business days",
           },
           {
             title: "Multi-page business website",
             description: "A company or service website with a clear structure, multiple sections, and enquiry forms.",
-            price: "from ₽35,000",
+            price: "from ₽25,000",
             timeline: "1–4 weeks",
           },
           {
             title: "Web application or MVP",
             description: "An interface with business logic, authentication, user accounts, backend, and a database.",
-            price: "from ₽70,000",
+            price: "from ₽50,000",
             timeline: "from 2 weeks",
           },
           {

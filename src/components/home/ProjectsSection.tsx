@@ -68,6 +68,9 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               <div className="project-case__summary">
                 <span>{projects.page.resultLabel}</span>
                 <p>{project.result}</p>
+                <ul className="project-case__features">
+                  {project.features.slice(0, 2).map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
               </div>
               <span className="project-case__cta text-link">
                 {projects.page.detailsAction}
