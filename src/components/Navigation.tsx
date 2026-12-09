@@ -215,12 +215,17 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
             onAnimationEnd={handleMenuAnimationEnd}
           >
             <div className="nav__mobile-links">{renderLinks(true)}</div>
-            <LanguageToggle
-              currentLanguage={currentLanguage}
-              label={nav.languageLabel}
-              onLanguageChange={onLanguageChange}
-            />
-            <Link className="nav__contact" to={`${localizePath('/', currentLanguage)}#contact`} onClick={(event) => handleContactClick(event, true)}>{nav.contact}</Link>
+            <div className="nav__mobile-footer">
+              <LanguageToggle
+                currentLanguage={currentLanguage}
+                label={nav.languageLabel}
+                onLanguageChange={onLanguageChange}
+              />
+              <Link className="nav__contact" to={`${localizePath('/', currentLanguage)}#contact`} onClick={(event) => handleContactClick(event, true)}>
+                {nav.projectAction}
+                <MessageCircle size={18} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
           <button
             className={`nav__backdrop ${isMenuOpen ? 'is-open' : 'is-closing'}`}

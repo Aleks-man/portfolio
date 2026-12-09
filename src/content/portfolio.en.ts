@@ -15,6 +15,7 @@ export const englishContent = {
       ],
       languageLabel: "Switch language",
       contact: "Contact",
+      projectAction: "Discuss a project",
     },
     hero: {
       clientNote: "I work with individuals, sole proprietors, and companies. Cash and bank transfer payments.",

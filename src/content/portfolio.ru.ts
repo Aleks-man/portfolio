@@ -15,6 +15,7 @@ export const russianContent = {
       ],
       languageLabel: "Переключить язык",
       contact: "Связаться",
+      projectAction: "Обсудить проект",
     },
     hero: {
       clientNote: "Работаю с частными заказчиками, ИП и компаниями. Наличный и безналичный расчёт.",
