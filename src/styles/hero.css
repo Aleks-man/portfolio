@@ -69,8 +69,6 @@
 
 .hero h1 {
   max-width: 780px;
-  font-size: var(--heading-xl);
-  line-height: 0.92;
   letter-spacing: -0.062em;
 }
 

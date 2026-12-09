@@ -24,7 +24,6 @@
   max-width: 720px;
   margin-top: 14px;
   color: inherit;
-  font-size: clamp(2rem, 4vw, 3.7rem);
 }
 
 .service-pricing__heading > p {
@@ -57,7 +56,7 @@
 
 .service-pricing__service h3 {
   color: inherit;
-  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-size: var(--heading-sm);
 }
 
 .service-pricing__service p {

@@ -197,7 +197,7 @@ export const englishContent = {
       },
       serviceArea: {
         kicker: "Service area",
-        title: "Website development for businesses in Simferopol, Sevastopol, and across Crimea.",
+        title: "Websites for businesses in Crimea and across Russia.",
         text: "I am based in Simferopol and work with companies and professionals across Crimea, including Sevastopol. Projects are not limited by location: discovery, milestone reviews, and delivery are structured for effective remote collaboration throughout Russia.",
         services: "If you need to commission a website in Simferopol or Sevastopol, launch a web application, or develop an existing product, I can help with full-cycle development, improvements, technical support, backend, APIs, and integrations.",
         locationLabel: "Primary region",
@@ -408,7 +408,7 @@ export const englishContent = {
     },
     stack: {
       kicker: "Stack",
-      title: "Tools I use to design, build, and ship.",
+      title: "Tools for development and launch.",
       descriptions: {
         "Next.js": "Used for React applications with server rendering, routing and search-friendly pages.",
         "React Router": "Organizes pages and navigation within an application without full page reloads.",
