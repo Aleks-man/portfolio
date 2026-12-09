@@ -267,7 +267,6 @@
   .project-collage__item { grid-column: 1 / -1; }
   .project-lightbox .yarl__container { backdrop-filter: blur(3px); }
   .project-lightbox .yarl__slide { padding: 44px 8px 40px; }
-  .project-lightbox .yarl__slide_image { border-radius: 0; }
 }
 
 @media (width < 800px) {
