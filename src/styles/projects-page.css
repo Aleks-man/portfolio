@@ -269,6 +269,14 @@
   .project-lightbox .yarl__slide_image { border-radius: 0; }
 }
 
+@media (width < 800px) {
+  .project-lightbox .yarl__toolbar,
+  .project-lightbox .yarl__navigation_prev,
+  .project-lightbox .yarl__navigation_next {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .project-detail__navigation { gap: 14px; padding-top: 20px; }
   .project-detail__navigation-link { gap: 8px; }
