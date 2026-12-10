@@ -1,3 +1,4 @@
+import { getSiteOrigin } from './config/site.js'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { SiteLayout } from './components/layout/SiteLayout'
@@ -52,7 +53,7 @@ export function render(pathname: string): PrerenderResult {
     </StaticRouter>,
   )
 
-  const origin = import.meta.env.VITE_SITE_URL?.trim().replace(/\/$/, '') || 'https://manuylov.com'
+  const origin = getSiteOrigin(import.meta.env.VITE_SITE_URL)
   const seo = createPageMetadata({ origin, pathname, portfolio })
 
   return { basePath, html, language, seo }

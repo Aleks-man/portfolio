@@ -1,3 +1,4 @@
+import { escapeHtml } from './utils/escape-markup.mjs'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -5,12 +6,6 @@ import { localizedPageEntries } from '../src/config/sitePages.js'
 
 const serverEntry = pathToFileURL(resolve('dist-ssr/entry-server.js')).href
 const { render } = await import(serverEntry)
-
-const escapeHtml = (value) => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
 
 for (const { language, path: pathname } of localizedPageEntries) {
   const outputPath = pathname === '/'

@@ -3,6 +3,10 @@ import Lightbox from 'yet-another-react-lightbox'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
 import 'yet-another-react-lightbox/styles.css'
 
+const LIGHTBOX_ANIMATION = { fade: 220, swipe: 420, navigation: 360 }
+const CONTROL_SETTLE_DELAY = LIGHTBOX_ANIMATION.swipe + 20
+const LIGHTBOX_SELECTOR = '.project-lightbox'
+
 type ProjectLightboxProps = {
   activeIndex: number
   closeLabel: string
@@ -36,7 +40,7 @@ export function ProjectLightbox({
   )
 
   const updateControlPositions = useCallback(() => {
-    const root = document.querySelector<HTMLElement>('.project-lightbox')
+    const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
     const image = root?.querySelector<HTMLElement>('.yarl__slide_current .yarl__slide_image')
     if (!root || !image) return
 
@@ -59,35 +63,35 @@ export function ProjectLightbox({
     positionTimerRef.current = window.setTimeout(() => {
       updateControlPositions()
       positionTimerRef.current = null
-    }, 440)
+    }, CONTROL_SETTLE_DELAY)
   }, [updateControlPositions])
 
+  const scheduleControlsReveal = useCallback((root: HTMLElement) => {
+    if (controlsTimerRef.current !== null) window.clearTimeout(controlsTimerRef.current)
+    controlsTimerRef.current = window.setTimeout(() => {
+      root.classList.remove('is-swiping')
+      controlsTimerRef.current = null
+    }, CONTROL_SETTLE_DELAY)
+  }, [])
+
   const hideControlsDuringTransition = useCallback(() => {
-    const root = document.querySelector<HTMLElement>('.project-lightbox')
+    const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
     if (!root) return
 
     root.classList.add('is-swiping')
-    if (controlsTimerRef.current !== null) window.clearTimeout(controlsTimerRef.current)
-    controlsTimerRef.current = window.setTimeout(() => {
-      root.classList.remove('is-swiping')
-      controlsTimerRef.current = null
-    }, 440)
-  }, [])
+    scheduleControlsReveal(root)
+  }, [scheduleControlsReveal])
 
   const showControlsAfterSwipe = useCallback(() => {
-    const root = document.querySelector<HTMLElement>('.project-lightbox')
+    const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
     swipeRef.current = null
     if (!root?.classList.contains('is-swiping')) return
 
-    if (controlsTimerRef.current !== null) window.clearTimeout(controlsTimerRef.current)
-    controlsTimerRef.current = window.setTimeout(() => {
-      root.classList.remove('is-swiping')
-      controlsTimerRef.current = null
-    }, 440)
-  }, [])
+    scheduleControlsReveal(root)
+  }, [scheduleControlsReveal])
 
   const handleZoom = useCallback(({ zoom }: { zoom: number }) => {
-    const root = document.querySelector<HTMLElement>('.project-lightbox')
+    const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
     if (!root) return
 
     const isZoomed = zoom > 1.01
@@ -127,7 +131,7 @@ export function ProjectLightbox({
     const deltaX = Math.abs(event.clientX - swipe.x)
     const deltaY = Math.abs(event.clientY - swipe.y)
     if (deltaX > 6 && deltaX > deltaY) {
-      document.querySelector('.project-lightbox')?.classList.add('is-swiping')
+      document.querySelector(LIGHTBOX_SELECTOR)?.classList.add('is-swiping')
     }
   }
 
@@ -142,8 +146,8 @@ export function ProjectLightbox({
     const previousBodyOverflow = document.body.style.overflow
     const handleImageLoad = (event: Event) => {
       const target = event.target
-      if (target instanceof HTMLImageElement && target.closest('.project-lightbox')) {
-        const root = document.querySelector<HTMLElement>('.project-lightbox')
+      if (target instanceof HTMLImageElement && target.closest(LIGHTBOX_SELECTOR)) {
+        const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
         if (root?.style.getPropertyValue('--project-lightbox-control-top')) scheduleControlPositionUpdate()
         else updateControlPositions()
       }
@@ -170,7 +174,7 @@ export function ProjectLightbox({
       slides={slides}
       plugins={[Zoom]}
       className="project-lightbox"
-      animation={{ fade: 220, swipe: 420, navigation: 360 }}
+      animation={LIGHTBOX_ANIMATION}
       carousel={{
         padding: 16,
         spacing: '12%',

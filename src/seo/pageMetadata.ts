@@ -1,3 +1,4 @@
+import { contactDetails } from '../config/contact'
 import type { Language, PortfolioContent } from '../content/portfolio'
 import { getLanguageFromPath, localizePath, stripLanguagePrefix } from '../routing/localizedRoutes'
 
@@ -106,9 +107,9 @@ function createPersonSchema(origin: string, language: Language) {
     url: `${origin}/`,
     image: new URL('/alexandr-portrait-448.jpg', `${origin}/`).href,
     jobTitle: isRussian ? 'Fullstack-разработчик' : 'Fullstack Developer',
-    telephone: '+79780110617',
-    email: 'mailto:manuylovaleks@icloud.com',
-    sameAs: ['https://t.me/Aleks_Manuilov'],
+    telephone: contactDetails.phoneHref.slice('tel:'.length),
+    email: contactDetails.emailHref,
+    sameAs: [contactDetails.telegramHref],
     workLocation: {
       '@type': 'Place',
       name: isRussian ? 'Симферополь, Республика Крым' : 'Simferopol, Republic of Crimea',

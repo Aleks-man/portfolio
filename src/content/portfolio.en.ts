@@ -1,3 +1,4 @@
+import { contactDetails } from '../config/contact'
 import { englishProjects } from './projects/portfolio.projects.en'
 
 export const englishContent = {
@@ -524,6 +525,7 @@ export const englishContent = {
     },
     projects: englishProjects,
     contact: {
+      ...contactDetails,
       kicker: "Contact",
       title: "Ready to build something clean and useful?",
       text: "I am open to frontend, backend, and fullstack web projects.",
@@ -531,16 +533,7 @@ export const englishContent = {
       locationLabel: "Location and service area",
       location: "Simferopol, Republic of Crimea",
       serviceArea: "Available for projects across Crimea and Russia",
-      email: "Email",
-      emailAddress: "manuylovaleks@icloud.com",
-      emailHref: "mailto:manuylovaleks@icloud.com",
-      phone: "+7 (978) 011-06-17",
-      phoneHref: "tel:+79780110617",
       phonesLabel: "Phone",
-      telegram: "Telegram",
-      telegramHref: "https://t.me/Aleks_Manuilov",
-      whatsappHref: "https://wa.me/79780110617",
-      viberHref: "viber://chat?number=%2B79780110617",
       messengersLabel: "Messengers",
     },
     footer: {

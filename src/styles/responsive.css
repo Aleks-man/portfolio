@@ -18,12 +18,8 @@
     margin: 0 auto;
   }
 
-  .section--split,
   .contact {
     grid-template-columns: 1fr;
-  }
-
-  .contact {
     text-align: center;
   }
 
@@ -151,15 +147,6 @@
 
   .section__kicker {
     margin-bottom: 12px;
-  }
-
-  .section--split {
-    gap: 28px;
-  }
-
-  .section__header--row {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .contact {

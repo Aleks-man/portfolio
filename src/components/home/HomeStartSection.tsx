@@ -1,3 +1,4 @@
+import { createTelegramInquiryUrl } from '../../utils/contactLinks'
 import { ArrowUpRight, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { PortfolioContent } from '../../content/portfolio'
@@ -13,8 +14,7 @@ type HomeStartSectionProps = {
 
 export function HomeStartSection({ start, pricing, telegramHref }: HomeStartSectionProps) {
   const language = useCurrentLanguage()
-  const inquiryUrl = new URL(telegramHref)
-  inquiryUrl.searchParams.set('text', start.message)
+  const inquiryHref = createTelegramInquiryUrl(telegramHref, start.message)
 
   return (
     <section className="section home-start" aria-labelledby="home-start-title">
@@ -41,7 +41,7 @@ export function HomeStartSection({ start, pricing, telegramHref }: HomeStartSect
         <div className="home-start__actions">
           <a
             className="button button--primary"
-            href={inquiryUrl.href}
+            href={inquiryHref}
             target="_blank"
             rel="noreferrer"
             onClick={() => reachMetrikaGoal(metrikaGoals.telegram)}

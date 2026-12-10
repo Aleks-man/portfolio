@@ -1,3 +1,4 @@
+import { getSiteOrigin } from '../config/site.js'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import type { PortfolioContent } from '../content/portfolio'
@@ -6,27 +7,15 @@ import {
   type PageMetadataOverrides,
 } from '../seo/pageMetadata'
 
-function getSiteOrigin() {
-  const configuredOrigin = import.meta.env.VITE_SITE_URL?.trim().replace(/\/$/, '')
-  return configuredOrigin || 'https://manuylov.com'
-}
-
-function upsertMeta(selector: string, attributes: Record<string, string>) {
-  let element = document.head.querySelector<HTMLMetaElement>(selector)
+function upsertHeadElement(tagName: 'meta' | 'link', selector: string, attributes: Record<string, string>) {
+  let element = document.head.querySelector(selector)
   if (!element) {
-    element = document.createElement('meta')
+    element = document.createElement(tagName)
     document.head.append(element)
   }
-  Object.entries(attributes).forEach(([name, value]) => element?.setAttribute(name, value))
-}
-
-function upsertLink(selector: string, attributes: Record<string, string>) {
-  let element = document.head.querySelector<HTMLLinkElement>(selector)
-  if (!element) {
-    element = document.createElement('link')
-    document.head.append(element)
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, value)
   }
-  Object.entries(attributes).forEach(([name, value]) => element?.setAttribute(name, value))
 }
 
 export function useDocumentMetadata(
@@ -44,31 +33,31 @@ export function useDocumentMetadata(
 
   useEffect(() => {
     const metadata = createPageMetadata({
-      origin: getSiteOrigin(),
+      origin: getSiteOrigin(import.meta.env.VITE_SITE_URL),
       pathname: location.pathname,
       portfolio,
       overrides: { description, image, noIndex, openGraphType, title },
     })
 
     document.title = metadata.title
-    upsertMeta('meta[name="description"]', { name: 'description', content: metadata.description })
-    upsertMeta('meta[name="robots"]', { name: 'robots', content: metadata.robots })
-    upsertMeta('meta[name="googlebot"]', { name: 'googlebot', content: metadata.robots })
-    upsertMeta('meta[property="og:title"]', { property: 'og:title', content: metadata.title })
-    upsertMeta('meta[property="og:description"]', { property: 'og:description', content: metadata.description })
-    upsertMeta('meta[property="og:type"]', { property: 'og:type', content: metadata.openGraphType })
-    upsertMeta('meta[property="og:url"]', { property: 'og:url', content: metadata.canonicalUrl })
-    upsertMeta('meta[property="og:image"]', { property: 'og:image', content: metadata.imageUrl })
-    upsertMeta('meta[property="og:image:alt"]', { property: 'og:image:alt', content: metadata.title })
-    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: metadata.language === 'ru' ? 'ru_RU' : 'en_US' })
-    upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
-    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: metadata.title })
-    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: metadata.description })
-    upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: metadata.imageUrl })
-    upsertLink('link[rel="canonical"]', { rel: 'canonical', href: metadata.canonicalUrl })
-    upsertLink('link[rel="alternate"][hreflang="ru"]', { rel: 'alternate', hreflang: 'ru', href: metadata.russianUrl })
-    upsertLink('link[rel="alternate"][hreflang="en"]', { rel: 'alternate', hreflang: 'en', href: metadata.englishUrl })
-    upsertLink('link[rel="alternate"][hreflang="x-default"]', { rel: 'alternate', hreflang: 'x-default', href: metadata.russianUrl })
+    upsertHeadElement('meta', 'meta[name="description"]', { name: 'description', content: metadata.description })
+    upsertHeadElement('meta', 'meta[name="robots"]', { name: 'robots', content: metadata.robots })
+    upsertHeadElement('meta', 'meta[name="googlebot"]', { name: 'googlebot', content: metadata.robots })
+    upsertHeadElement('meta', 'meta[property="og:title"]', { property: 'og:title', content: metadata.title })
+    upsertHeadElement('meta', 'meta[property="og:description"]', { property: 'og:description', content: metadata.description })
+    upsertHeadElement('meta', 'meta[property="og:type"]', { property: 'og:type', content: metadata.openGraphType })
+    upsertHeadElement('meta', 'meta[property="og:url"]', { property: 'og:url', content: metadata.canonicalUrl })
+    upsertHeadElement('meta', 'meta[property="og:image"]', { property: 'og:image', content: metadata.imageUrl })
+    upsertHeadElement('meta', 'meta[property="og:image:alt"]', { property: 'og:image:alt', content: metadata.title })
+    upsertHeadElement('meta', 'meta[property="og:locale"]', { property: 'og:locale', content: metadata.language === 'ru' ? 'ru_RU' : 'en_US' })
+    upsertHeadElement('meta', 'meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
+    upsertHeadElement('meta', 'meta[name="twitter:title"]', { name: 'twitter:title', content: metadata.title })
+    upsertHeadElement('meta', 'meta[name="twitter:description"]', { name: 'twitter:description', content: metadata.description })
+    upsertHeadElement('meta', 'meta[name="twitter:image"]', { name: 'twitter:image', content: metadata.imageUrl })
+    upsertHeadElement('link', 'link[rel="canonical"]', { rel: 'canonical', href: metadata.canonicalUrl })
+    upsertHeadElement('link', 'link[rel="alternate"][hreflang="ru"]', { rel: 'alternate', hreflang: 'ru', href: metadata.russianUrl })
+    upsertHeadElement('link', 'link[rel="alternate"][hreflang="en"]', { rel: 'alternate', hreflang: 'en', href: metadata.englishUrl })
+    upsertHeadElement('link', 'link[rel="alternate"][hreflang="x-default"]', { rel: 'alternate', hreflang: 'x-default', href: metadata.russianUrl })
 
     let structuredData = document.head.querySelector<HTMLScriptElement>('#seo-structured-data')
     if (!structuredData) {
