@@ -1,3 +1,4 @@
+import { contactDetails } from '../config/contact'
 import { russianProjects } from './projects/portfolio.projects.ru'
 
 export const russianContent = {
@@ -537,6 +538,7 @@ export const russianContent = {
     },
     projects: russianProjects,
     contact: {
+      ...contactDetails,
       kicker: "Контакты",
       title: "Расскажите о задаче — предложу решение.",
       text: "Кратко опишите, что хотите создать или улучшить. Я уточню детали, предложу подходящий формат реализации и сориентирую по этапам, срокам и стоимости.",
@@ -544,16 +546,7 @@ export const russianContent = {
       locationLabel: "География работы",
       location: "Симферополь, Республика Крым",
       serviceArea: "Работаю с клиентами по Крыму и всей России",
-      email: "Email",
-      emailAddress: "manuylovaleks@icloud.com",
-      emailHref: "mailto:manuylovaleks@icloud.com",
-      phone: "+7 (978) 011-06-17",
-      phoneHref: "tel:+79780110617",
       phonesLabel: "Телефон",
-      telegram: "Telegram",
-      telegramHref: "https://t.me/Aleks_Manuilov",
-      whatsappHref: "https://wa.me/79780110617",
-      viberHref: "viber://chat?number=%2B79780110617",
       messengersLabel: "Мессенджеры",
     },
     footer: {

@@ -1,3 +1,4 @@
+import { createTelegramInquiryUrl } from '../utils/contactLinks'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, ExternalLink, MessageCircle, Share2 } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
@@ -35,8 +36,10 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
   const previousProject = projectIndex > 0 ? projects.items[projectIndex - 1] : null
   const nextProject = projectIndex < projects.items.length - 1 ? projects.items[projectIndex + 1] : null
   const lightboxImages = [project.cover, ...project.gallery.map((image) => image.src)]
-  const inquiryUrl = new URL(portfolio.contact.telegramHref)
-  inquiryUrl.searchParams.set('text', projects.page.inquiryMessage.replace('{project}', project.title))
+  const inquiryHref = createTelegramInquiryUrl(
+    portfolio.contact.telegramHref,
+    projects.page.inquiryMessage.replace('{project}', project.title),
+  )
 
   const handleShare = async () => {
     const shareData = {
@@ -175,7 +178,7 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
           </div>
           <a
             className="button button--primary"
-            href={inquiryUrl.href}
+            href={inquiryHref}
             target="_blank"
             rel="noreferrer"
             onClick={() => reachMetrikaGoal(metrikaGoals.telegram)}

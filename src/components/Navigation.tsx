@@ -70,15 +70,16 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
     const pageHeading = document.querySelector<HTMLElement>('main h1')
     if (!pageHeading || typeof IntersectionObserver === 'undefined') return
 
+    const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const hasMovedAboveHeader = entry.boundingClientRect.top < 82
+        const hasMovedAboveHeader = entry.boundingClientRect.top < headerHeight
         setVisibleIndicatorPath(
           !entry.isIntersecting && hasMovedAboveHeader ? location.pathname : null,
         )
       },
       {
-        rootMargin: '-82px 0px 0px',
+        rootMargin: '-' + headerHeight + 'px 0px 0px',
         threshold: 0,
       },
     )

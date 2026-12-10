@@ -1,23 +1,16 @@
+import { escapeXml } from './utils/escape-markup.mjs'
+import { getSiteOrigin } from '../src/config/site.js'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { localizedPageEntries } from '../src/config/sitePages.js'
 
-const rawSiteUrl = process.env.VITE_SITE_URL?.trim() || 'https://manuylov.com'
-
-const siteUrl = rawSiteUrl.replace(/\/$/, '')
+const siteUrl = getSiteOrigin(process.env.VITE_SITE_URL)
 const parsedSiteUrl = new URL(siteUrl)
 
 if (parsedSiteUrl.protocol !== 'https:') {
   console.error('VITE_SITE_URL must use HTTPS in production.')
   process.exit(1)
 }
-
-const escapeXml = (value) => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
-  .replaceAll("'", '&apos;')
 
 const pageUrl = (path) => `${siteUrl}${path === '/' ? '/' : `${path.replace(/\/$/, '')}/`}`
 

@@ -1,3 +1,4 @@
+import { escapeHtml } from './utils/escape-markup.mjs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -6,12 +7,6 @@ const distDirectory = resolve('dist')
 const serverEntry = pathToFileURL(resolve('dist-ssr/entry-server.js')).href
 const template = await readFile(resolve(distDirectory, 'index.html'), 'utf8')
 const { prerenderPaths, render } = await import(serverEntry)
-
-const escapeHtml = (value) => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
 
 function createSeoBlock({ language, seo }) {
   return `

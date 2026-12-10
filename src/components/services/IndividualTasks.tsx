@@ -1,3 +1,4 @@
+import { createTelegramInquiryUrl } from '../../utils/contactLinks'
 import { ArrowUpRight } from 'lucide-react'
 import type { PortfolioContent } from '../../content/portfolio'
 import { metrikaGoals, reachMetrikaGoal } from '../../analytics/yandexMetrika'
@@ -16,12 +17,11 @@ export function IndividualTasks({ tasks, telegramHref }: IndividualTasksProps) {
       </header>
       <ul className="individual-tasks__list">
         {tasks.items.map((task) => {
-          const url = new URL(telegramHref)
-          url.searchParams.set('text', tasks.message.replace('{task}', task))
+          const inquiryHref = createTelegramInquiryUrl(telegramHref, tasks.message.replace('{task}', task))
           return (
             <li key={task}>
               <a
-                href={url.href}
+                href={inquiryHref}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={tasks.actionLabel + ': ' + task}

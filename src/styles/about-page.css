@@ -103,7 +103,7 @@
 
 .principles-section {
   position: relative;
-  padding: var(--section-y) max(20px, calc((100vw - 1200px) / 2));
+  padding: var(--section-y) max(20px, calc((100vw - var(--content-max)) / 2));
   color: var(--white);
   background: var(--dark-deep);
 }

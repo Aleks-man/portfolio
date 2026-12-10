@@ -1,3 +1,4 @@
+import { ProjectImage } from '../components/projects/ProjectImage'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ProjectLightbox } from '../components/projects/ProjectLightbox'
@@ -40,14 +41,12 @@ export function ProjectsPage({ portfolio, preloadProjectDetailPage }: ProjectsPa
             onPointerEnter={preloadProjectDetailPage}
           >
             <div className="project-index__visual">
-              <picture>
-                <source
-                  media="(max-width: 820px)"
-                  srcSet={`${project.thumbnailSmall} 480w, ${project.thumbnail} 800w`}
-                  sizes="calc(100vw - 28px)"
-                />
-                <img src={project.cover} alt="" width="1906" height="917" loading={index ? 'lazy' : 'eager'} decoding="async" fetchPriority={index ? 'auto' : 'high'} />
-              </picture>
+              <ProjectImage
+                image={project.cover}
+                thumbnail={project.thumbnail}
+                thumbnailSmall={project.thumbnailSmall}
+                loading={index ? 'lazy' : 'eager'}
+              />
             </div>
             <div className="project-index__body">
               <div className="project-index__meta"><span>{project.type}</span><span>{project.status}</span></div>

@@ -1,3 +1,4 @@
+import { createTelegramInquiryUrl } from '../../utils/contactLinks'
 import { ArrowUpRight, Check } from 'lucide-react'
 import type { PortfolioContent } from '../../content/portfolio'
 import { metrikaGoals, reachMetrikaGoal } from '../../analytics/yandexMetrika'
@@ -16,8 +17,7 @@ export function ServiceSupport({ support, telegramHref }: ServiceSupportProps) {
       </header>
       <div className="service-support__cards">
         {support.items.map((item) => {
-          const url = new URL(telegramHref)
-          url.searchParams.set('text', item.message)
+          const inquiryHref = createTelegramInquiryUrl(telegramHref, item.message)
           return (
             <article className="service-support__card" key={item.title}>
               <h3>{item.title}</h3>
@@ -29,7 +29,7 @@ export function ServiceSupport({ support, telegramHref }: ServiceSupportProps) {
               </ul>
               <a
                 className="text-link"
-                href={url.href}
+                href={inquiryHref}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => reachMetrikaGoal(metrikaGoals.telegram)}
