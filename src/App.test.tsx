@@ -28,7 +28,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', {
       level: 1,
-      name: 'Разрабатываю сайты и веб-приложения для бизнеса.',
+      name: 'Разрабатываю сайты и веб-приложения.',
     })).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('lang', 'ru')
   })
