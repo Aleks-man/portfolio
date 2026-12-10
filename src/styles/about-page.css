@@ -159,8 +159,8 @@
   margin: 0 auto;
   padding: var(--section-y) 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(330px, 0.68fr);
-  gap: var(--section-gap);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-header-gap);
   align-items: start;
 }
 
@@ -180,7 +180,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -208,20 +208,13 @@
   line-height: 1.6;
 }
 
-@media (max-width: 1280px) {
-  .collaboration-section {
-    grid-template-columns: 1fr;
-    gap: var(--section-gap);
-    align-items: start;
-  }
-}
-
 @media (max-width: 980px) {
   .about-page__bio {
     max-width: 720px;
   }
 
-  .principles-grid {
+  .principles-grid,
+  .collaboration-section__items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
