@@ -48,9 +48,9 @@ export const russianProjects = {
         stackLabel: "React · TypeScript · Адаптивная вёрстка · SEO",
         items: [
           {
-            title: "Fuel Trans",
-            category: "Логистика",
-            image: "/projects/design-projects/fuel-trans.jpg",
+            title: "Тихий сад",
+            category: "Цветочная мастерская",
+            image: "/projects/design-projects/quiet-garden.jpg",
           },
           {
             title: "Nova Trans",

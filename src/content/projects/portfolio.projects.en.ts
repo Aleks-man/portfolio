@@ -46,9 +46,9 @@ export const englishProjects = {
         stackLabel: "React · TypeScript · Responsive layout · SEO",
         items: [
           {
-            title: "Fuel Trans",
-            category: "Logistics",
-            image: "/projects/design-projects/fuel-trans.jpg",
+            title: "Quiet Garden",
+            category: "Flower studio",
+            image: "/projects/design-projects/quiet-garden.jpg",
           },
           {
             title: "Nova Trans",
