@@ -48,10 +48,6 @@
   pointer-events: none;
 }
 
-.section--intro {
-  padding-top: 56px;
-}
-
 .section--intro::before {
   background: linear-gradient(
     180deg,
@@ -78,7 +74,7 @@
 
 .section__header {
   max-width: var(--content-narrow);
-  margin-bottom: 36px;
+  margin-bottom: var(--section-header-gap);
 }
 
 .section__header--row {

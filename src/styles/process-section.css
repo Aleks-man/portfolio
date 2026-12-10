@@ -57,7 +57,7 @@
 
 .services-page .process {
   margin-top: 0;
-  padding: clamp(36px, 5vw, 64px);
+  padding: var(--panel-padding);
   overflow: hidden;
   border-top: 0;
   border-radius: var(--radius-lg);
@@ -80,9 +80,5 @@
   .process-card {
     min-height: auto;
     padding: 18px;
-  }
-
-  .services-page .process {
-    padding: 36px 22px;
   }
 }

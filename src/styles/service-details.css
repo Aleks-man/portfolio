@@ -1,7 +1,7 @@
 .service-area {
   width: var(--container);
-  margin: 0 auto var(--section-y);
-  padding: clamp(32px, 5vw, 56px);
+  margin: 0 auto var(--section-gap);
+  padding: var(--panel-padding);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
   gap: clamp(40px, 7vw, 96px);
@@ -76,8 +76,8 @@
 
 .service-start {
   width: var(--container);
-  margin: 0 auto var(--section-y);
-  padding: clamp(32px, 5vw, 56px);
+  margin: 0 auto var(--section-gap);
+  padding: var(--panel-padding);
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
   gap: clamp(40px, 7vw, 96px);
@@ -142,10 +142,10 @@
 .services-faq {
   width: var(--container);
   margin: 0 auto;
-  padding: var(--section-y) 0;
+  padding: var(--section-gap) 0 var(--section-y);
   display: grid;
   grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(48px, 8vw, 120px);
+  gap: var(--section-gap);
   align-items: start;
   border-top: 1px solid var(--line);
 }
@@ -242,7 +242,7 @@
   }
 
   .services-faq {
-    gap: 38px;
+    gap: var(--section-gap);
   }
 
   .services-faq__heading {
@@ -259,8 +259,7 @@
 
   .service-area,
   .service-start {
-    padding: 28px 22px;
-    gap: 38px;
+    gap: var(--section-gap);
   }
 
   .services-faq__summary {
@@ -276,13 +275,13 @@
 
 .individual-tasks {
   width: var(--container);
-  margin: 0 auto var(--section-y);
-  padding-top: clamp(28px, 4vw, 42px);
+  margin: 0 auto var(--section-gap);
+  padding-top: var(--section-y);
   border-top: 1px solid var(--line-warm);
 }
 
 .individual-tasks__heading {
-  margin-bottom: 28px;
+  margin-bottom: var(--section-header-gap);
 }
 
 .individual-tasks__list {
@@ -345,11 +344,11 @@
 }
 .service-support {
   width: var(--container);
-  margin: 0 auto var(--section-y);
+  margin: 0 auto var(--section-gap);
 }
 
 .service-support__heading {
-  margin-bottom: 28px;
+  margin-bottom: var(--section-header-gap);
 }
 
 .service-support__heading h2 {
