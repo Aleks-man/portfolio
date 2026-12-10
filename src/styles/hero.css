@@ -3,7 +3,7 @@
   position: relative;
   min-height: calc(100svh - var(--header-height));
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   overflow: hidden;
   color: var(--ink);
   background:
@@ -33,7 +33,7 @@
   padding: var(--page-intro-y) 0 var(--section-y);
   display: grid;
   grid-template-columns: minmax(0, 0.96fr) minmax(440px, 0.9fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(54px, 7vw, 104px);
 }
 
@@ -47,7 +47,7 @@
   max-width: 100%;
   width: fit-content;
   margin-bottom: 24px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
   color: var(--teal-dark);

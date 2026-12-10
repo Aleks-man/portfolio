@@ -5,8 +5,8 @@ export const englishProjects = {
       challengeLabel: "Challenge",
       page: {
         kicker: "Projects",
-        title: "Websites and web applications I have developed.",
-        lead: "Each project presents the original task, the solution I developed, key functionality, and the technologies used.",
+        title: "Development and case studies",
+        lead: "Examples of web applications and websites, with details on their architecture, technology stack, and the problems they solve.",
         roleLabel: "Role",
         yearLabel: "Year",
         statusLabel: "Status",

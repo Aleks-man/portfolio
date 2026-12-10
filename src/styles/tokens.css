@@ -32,7 +32,7 @@
   /* Adjacent sections share the gap; boxed sections use the full gap. */
   --section-gap: 64px;
   --section-y: calc(var(--section-gap) / 2);
-  --page-intro-y: var(--section-gap);
+  --page-intro-y: var(--section-y);
   --section-header-gap: 32px;
   --panel-padding: 40px;
   --ink: #151817;
