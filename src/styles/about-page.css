@@ -185,6 +185,11 @@
 }
 
 .collaboration-card {
+  display: grid;
+  grid-template-columns: 21px minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+  align-items: center;
   min-width: 0;
   padding: 22px;
   border: 1px solid var(--line);
@@ -197,12 +202,11 @@
 }
 
 .collaboration-card h3 {
-  margin-top: 18px;
   font-size: 1.08rem;
 }
 
 .collaboration-card p {
-  margin-top: 10px;
+  grid-column: 1 / -1;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.6;

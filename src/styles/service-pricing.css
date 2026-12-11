@@ -125,16 +125,11 @@
 
 @media (max-width: 480px) {
   .service-pricing__item {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .service-pricing__number,
-  .service-pricing__details {
-    grid-column: auto;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .service-pricing__details {
-    margin-top: 8px;
+    margin-top: 4px;
   }
 }
