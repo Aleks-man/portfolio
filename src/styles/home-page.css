@@ -11,9 +11,6 @@
 }
 
 .overview-list {
-  --disclosure-duration: 500ms;
-  --disclosure-fade-duration: 300ms;
-  --disclosure-ease: cubic-bezier(0.4, 0, 0.2, 1);
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--line);
@@ -33,12 +30,10 @@
   grid-template-columns: 28px minmax(0, 1fr) 18px;
   gap: clamp(14px, 1.5vw, 20px);
   align-items: center;
-  color: inherit;
   background: transparent;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .overview-list__number {
@@ -51,7 +46,7 @@
 }
 
 .overview-list__title {
-  color: var(--ink);
+  color: inherit;
   font-size: var(--heading-card);
   font-weight: 720;
   line-height: 1.15;
@@ -78,7 +73,7 @@
   transform: translate(-50%, -50%);
   transition:
     background var(--duration-fast) ease,
-    transform var(--duration-base) var(--ease-standard);
+    transform var(--disclosure-duration) var(--disclosure-ease);
 }
 
 .overview-list__toggle::after {
@@ -87,17 +82,6 @@
 
 .overview-list__details.is-open .overview-list__toggle::after {
   transform: translate(-50%, -50%) rotate(0);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .overview-list__summary:hover .overview-list__title {
-    color: var(--teal-dark);
-  }
-
-  .overview-list__summary:hover .overview-list__toggle::before,
-  .overview-list__summary:hover .overview-list__toggle::after {
-    background: var(--coral-dark);
-  }
 }
 
 .overview-list__content p {

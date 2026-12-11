@@ -184,7 +184,6 @@
   grid-template-columns: minmax(0, 1fr) 22px;
   gap: 24px;
   align-items: center;
-  color: var(--ink);
   background: transparent;
   font: inherit;
   font-size: clamp(1.08rem, 1.7vw, 1.35rem);
@@ -211,7 +210,7 @@
   border-radius: var(--pill);
   background: var(--teal-dark);
   transform: translate(-50%, -50%);
-  transition: transform var(--duration-base) var(--ease-standard);
+  transition: transform var(--disclosure-duration) var(--disclosure-ease);
 }
 
 .services-faq__summary i::after {
@@ -228,10 +227,6 @@
   padding-bottom: 28px;
   color: var(--muted);
   line-height: 1.72;
-}
-
-.services-faq__summary:hover {
-  color: var(--teal-dark);
 }
 
 @media (max-width: 980px) {

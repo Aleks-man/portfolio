@@ -82,6 +82,9 @@
   --duration-fast: 160ms;
   --duration-base: 240ms;
   --duration-card: 420ms;
+  --disclosure-duration: 500ms;
+  --disclosure-fade-duration: 300ms;
+  --disclosure-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (max-width: 820px) {

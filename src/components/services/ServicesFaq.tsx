@@ -24,7 +24,7 @@ export function ServicesFaq({ faq }: ServicesFaqProps) {
           return (
           <div className={`services-faq__item${isOpen ? ' is-open' : ''}`} key={item.question}>
             <button
-              className="services-faq__summary"
+              className="services-faq__summary disclosure-trigger"
               type="button"
               aria-controls={answerId}
               aria-expanded={isOpen}
