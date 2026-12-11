@@ -30,12 +30,11 @@ export function ServicesOverview({ services }: ServicesOverviewProps) {
       </header>
 
       <section className="service-catalog" aria-label={services.kicker}>
-        {services.items.map((service, index) => {
+        {services.items.map((service) => {
           const Icon = serviceIcons[service.id]
 
           return (
             <article className="service-offer" id={`service-${service.id}`} key={service.id}>
-              <div className="service-offer__number">{index + 1}</div>
               <div className="service-offer__icon"><Icon size={26} aria-hidden="true" /></div>
               <div className="service-offer__copy">
                 <h2>{service.title}</h2>
