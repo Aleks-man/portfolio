@@ -1,7 +1,7 @@
 /* Hero */
 .hero {
   position: relative;
-  min-height: calc(100svh - var(--header-height));
+  min-height: min(720px, calc(100svh - var(--header-height)));
   display: flex;
   align-items: flex-start;
   overflow: hidden;
