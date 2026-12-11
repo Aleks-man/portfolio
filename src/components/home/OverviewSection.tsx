@@ -23,7 +23,7 @@ export function OverviewSection({ overview }: OverviewSectionProps) {
           <li className="overview-list__item" key={service.title}>
             <div className={`overview-list__details${isOpen ? ' is-open' : ''}`}>
               <button
-                className="overview-list__summary"
+                className="overview-list__summary disclosure-trigger"
                 type="button"
                 aria-controls={contentId}
                 aria-expanded={isOpen}
