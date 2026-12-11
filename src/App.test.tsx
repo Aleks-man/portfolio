@@ -40,7 +40,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', {
       level: 1,
-      name: 'I build websites and web applications for business.',
+      name: 'I build websites and web applications.',
     })).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('lang', 'en')
   })
@@ -68,7 +68,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', {
       level: 1,
-      name: 'I build websites and web applications for business.',
+      name: 'I build websites and web applications.',
     })).toBeInTheDocument()
     expect(window.location.pathname).toBe('/en')
   })
@@ -186,7 +186,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', {
       level: 1,
-      name: 'Разработка веб-продукта, от идеи до запуска.',
+      name: 'Разработка сайтов, веб-сервисов и интеграций.',
     })).toBeInTheDocument()
 
     await waitFor(() => {

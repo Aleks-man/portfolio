@@ -21,8 +21,8 @@ export const englishContent = {
     hero: {
       clientNote: "I work with individuals, sole proprietors, and companies. Cash and bank transfer payments.",
       eyebrow: "End-to-end web development",
-      title: "I build websites and web applications for business.",
-      lead: "I help you present your services, receive enquiries, and automate daily work — from a business website to an online service with customer accounts.",
+      title: "I build websites and web applications.",
+      lead: "From design and interface to backend development, integrations, and launch.",
       primaryAction: "Discuss a project",
       secondaryAction: "View projects",
       responseNote: "I'm available — I reply within one business day",
@@ -56,8 +56,8 @@ export const englishContent = {
       },
     },
     overview: {
-      kicker: "What I build",
-      title: "From business websites to complete web applications.",
+      kicker: "Services",
+      title: "What I build.",
       services: [
         {
           title: "Corporate websites and landing pages",
@@ -92,7 +92,7 @@ export const englishContent = {
     },
     homeAbout: {
       kicker: "About me",
-      title: "One specialist responsible for the product as a whole.",
+      title: "Full-cycle development with one developer.",
       lead: "I am Alexandr Manuylov, a fullstack developer. I design and build websites, web applications, and internal business systems.",
       text: "I work across the entire product: from structure and interface to backend, data, integrations, and launch. This keeps the solution consistent and gives you one clear point of contact throughout the project.",
       action: "More about me and my approach",
@@ -103,7 +103,7 @@ export const englishContent = {
     servicesPage: {
       clientNote: "I work with individuals, sole proprietors, and companies. Cash and bank transfer payments.",
       kicker: "Services",
-      title: "Web product development, from idea to launch.",
+      title: "Website, web service, and integration development.",
       lead: "I build websites, web applications, and internal systems: plan the structure and interface, implement the required logic, and connect databases and integrations. I can deliver the entire project or join at a specific stage.",
       includesLabel: "What is included",
       fitLabel: "Best for",
@@ -156,7 +156,7 @@ export const englishContent = {
 
       individualTasks: {
         kicker: "Specific tasks",
-        title: "Available as standalone work.",
+        title: "Specific tasks and improvements.",
         actionLabel: "Discuss this task",
         message: "Hi! I would like to discuss this task: {task}.",
         items: [
@@ -170,7 +170,7 @@ export const englishContent = {
       },
       support: {
         kicker: "Website support",
-        title: "One-off tasks or ongoing maintenance.",
+        title: "Ways to work together.",
         note: "We agree on the scope and cost before work begins.",
         items: [
           {
@@ -210,7 +210,7 @@ export const englishContent = {
 
       start: {
         kicker: "Getting started",
-        title: "A description of the task is enough to get started.",
+        title: "Let’s discuss your project and estimate the timeline.",
         text: "Tell me what you want to create or improve. I will clarify the details, help define the required functionality, and propose a clear implementation plan.",
         points: [
           "A finished technical specification is not required",
@@ -352,11 +352,11 @@ export const englishContent = {
     },
     aboutPage: {
       kicker: "About",
-      title: "A systematic approach to development, from task to launch.",
-      lead: "I am Alexandr Manuylov, a fullstack developer. I build websites, web applications, and internal systems for businesses.",
-      bio: "It is important for me to understand not only what needs to be built, but also which problem the product should solve. I start by defining goals and user scenarios, then design the structure, interface, and technical foundation. I work in agreed stages, share progress along the way, and prepare the project so it is easy to maintain and develop further.",
+      title: "Website, web application, and internal system development for businesses.",
+      lead: "I am Alexandr Manuylov, a fullstack developer. I design and build digital services — from corporate websites to complex customer portals and automation systems.",
+      bio: "I handle the full development cycle: architecture, interface, backend, and integrations. I focus on business needs, meet agreed deadlines, and deliver clean, documented code that is ready to scale.",
       principlesKicker: "Working principles",
-      principlesTitle: "Thoughtful development without unnecessary complexity.",
+      principlesTitle: "My approach: from business needs to clean architecture.",
       principles: [
         {
           number: "1",
@@ -380,7 +380,7 @@ export const englishContent = {
         },
       ],
       collaborationKicker: "Collaboration",
-      collaborationTitle: "A clear process, from first discussion to launch.",
+      collaborationTitle: "Flexible collaboration to suit your project.",
       collaborationText:
         "I can build a product from scratch, continue an existing project, or deliver a specific part — interface, backend, API, or integration.",
       collaborationItems: [
@@ -410,7 +410,7 @@ export const englishContent = {
     },
     stack: {
       kicker: "Stack",
-      title: "Tools for development and launch.",
+      title: "Technologies and tools.",
       descriptions: {
         "Next.js": "Used for React applications with server rendering, routing and search-friendly pages.",
         "React Router": "Organizes pages and navigation within an application without full page reloads.",
@@ -498,7 +498,7 @@ export const englishContent = {
     },
     process: {
       kicker: "Process",
-      title: "From the first discussion to a working product.",
+      title: "How I work on your project.",
       aria: "Project workflow",
       steps: [
         {

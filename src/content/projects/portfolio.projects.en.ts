@@ -1,12 +1,12 @@
 export const englishProjects = {
       kicker: "Selected work",
-      title: "From business websites to complete web systems.",
+      title: "Projects: from corporate websites to web systems.",
       action: "View all projects",
       challengeLabel: "Challenge",
       page: {
         kicker: "Projects",
-        title: "Development and case studies",
-        lead: "Examples of web applications and websites, with details on their architecture, technology stack, and the problems they solve.",
+        title: "Completed projects.",
+        lead: "Real business challenges, technical solutions, and technology stacks.",
         roleLabel: "Role",
         yearLabel: "Year",
         statusLabel: "Status",
@@ -41,7 +41,7 @@ export const englishProjects = {
       },
       more: {
         kicker: "More work",
-        title: "Websites and interfaces for different business sectors.",
+        title: "More projects and interfaces.",
         lead: "A selection of frontend concepts and business interfaces across logistics, hospitality, healthcare, construction, automotive, and commerce.",
         stackLabel: "React · TypeScript · Responsive layout · SEO",
         items: [
