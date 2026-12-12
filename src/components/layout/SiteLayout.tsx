@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { SeasonalSnow } from './SeasonalSnow'
 import { Navigation } from '../Navigation'
 import { PageFooter } from '../PageFooter'
 import type { Language, PortfolioContent } from '../../content/portfolio'
@@ -40,6 +41,7 @@ export function SiteLayout({
       <main>{children}</main>
       <PageFooter footer={portfolio.footer} contact={portfolio.contact} />
       <BackToTopButton label={portfolio.footer.top} />
+      <SeasonalSnow />
     </div>
   )
 }
