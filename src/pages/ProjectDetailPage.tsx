@@ -81,6 +81,18 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
           <div>
             <p className="section__kicker">{project.type}</p>
             <h1>{project.title}</h1>
+            {project.demoHref && (
+              <a
+                className="button button--primary project-detail__demo"
+                href={project.demoHref}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => reachMetrikaGoal(metrikaGoals.projectDemo)}
+              >
+                {'linkLabel' in project ? project.linkLabel : projects.page.demoAction}
+                <ExternalLink size={18} aria-hidden="true" />
+              </a>
+            )}
           </div>
           <p>{project.solution}</p>
         </div>
@@ -127,9 +139,6 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
             <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
             <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
             <div className="project-detail__actions">
-              {project.demoHref && (
-                <a href={project.demoHref} target="_blank" rel="noreferrer" onClick={() => reachMetrikaGoal(metrikaGoals.projectDemo)}><ExternalLink size={17} />{'linkLabel' in project ? project.linkLabel : projects.page.demoAction}</a>
-              )}
               <button className="project-detail__share" type="button" onClick={handleShare}>
                 {shareCopied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}
                 <span aria-live="polite">
