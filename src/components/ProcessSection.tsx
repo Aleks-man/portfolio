@@ -15,7 +15,7 @@ const processIcons = {
 
 export function ProcessSection({ process }: ProcessSectionProps) {
   return (
-    <section className="section process" aria-label={process.aria}>
+    <section className="section process" id="service-process" aria-label={process.aria}>
       <div className="section__header">
         <p className="section__kicker">{process.kicker}</p>
         <h2>{process.title}</h2>
