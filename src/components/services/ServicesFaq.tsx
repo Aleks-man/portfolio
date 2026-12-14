@@ -9,7 +9,7 @@ export function ServicesFaq({ faq }: ServicesFaqProps) {
   const disclosures = useDisclosureSet()
 
   return (
-    <section className="services-faq" aria-labelledby="services-faq-title">
+    <section className="services-faq" id="service-faq" aria-labelledby="services-faq-title">
       <div className="services-faq__heading">
         <p className="section__kicker">{faq.kicker}</p>
         <h2 id="services-faq-title">{faq.title}</h2>

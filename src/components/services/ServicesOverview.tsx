@@ -17,19 +17,7 @@ const serviceIcons = {
 export function ServicesOverview({ services }: ServicesOverviewProps) {
   return (
     <>
-      <header className="services-page__intro">
-        <p className="section__kicker">{services.kicker}</p>
-        <h1>{services.title}</h1>
-        <p className="services-page__lead">{services.lead}</p>
-        <p className="services-page__client-note">{services.clientNote}</p>
-        <nav className="service-navigation" aria-label={services.navigationLabel}>
-          {services.items.map((service) => (
-            <a href={`#service-${service.id}`} key={service.id}>{service.navLabel}</a>
-          ))}
-        </nav>
-      </header>
-
-      <section className="service-catalog" aria-label={services.kicker}>
+      <section className="service-catalog" id="service-catalog" aria-label={services.kicker}>
         {services.items.map((service) => {
           const Icon = serviceIcons[service.id]
 

@@ -4,6 +4,7 @@ import { ServiceAreaSection } from '../components/services/ServiceAreaSection'
 import { ServicePricing } from '../components/services/ServicePricing'
 import { ServiceSupport } from '../components/services/ServiceSupport'
 import { ServiceStartSection } from '../components/services/ServiceStartSection'
+import { ServicesIntro } from '../components/services/ServicesIntro'
 import { ServicesOverview } from '../components/services/ServicesOverview'
 import { ServicesFaq } from '../components/services/ServicesFaq'
 import type { PortfolioContent } from '../content/portfolio'
@@ -21,9 +22,10 @@ export function ServicesPage({ portfolio }: ServicesPageProps) {
 
   return (
     <div className="page-content services-page" id="top">
+      <ServicesIntro services={portfolio.servicesPage} />
+      <ServicePricing pricing={portfolio.servicesPage.pricing} />
       <ServicesOverview services={portfolio.servicesPage} />
       <IndividualTasks tasks={portfolio.servicesPage.individualTasks} telegramHref={portfolio.contact.telegramHref} />
-      <ServicePricing pricing={portfolio.servicesPage.pricing} />
       <ServiceSupport support={portfolio.servicesPage.support} telegramHref={portfolio.contact.telegramHref} />
       <ServiceAreaSection area={portfolio.servicesPage.serviceArea} />
       <ServiceStartSection start={portfolio.servicesPage.start} telegramHref={portfolio.contact.telegramHref} />
