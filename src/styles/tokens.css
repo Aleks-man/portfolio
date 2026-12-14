@@ -33,6 +33,7 @@
   --section-gap: 64px;
   --section-y: calc(var(--section-gap) / 2);
   --page-intro-y: var(--section-y);
+  --home-background-blend: clamp(160px, 18vw, 280px);
   --section-header-gap: 32px;
   --panel-padding: 40px;
   --ink: #151817;

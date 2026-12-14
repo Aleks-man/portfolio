@@ -106,9 +106,12 @@
     linear-gradient(
       180deg,
       var(--surface-warm) 0%,
-      rgba(255, 255, 255, 0.96) 14%,
-      rgba(255, 255, 255, 0) 38%
-    ),
+      color-mix(in srgb, var(--surface-warm) 95%, transparent) 20%,
+      color-mix(in srgb, var(--surface-warm) 70%, transparent) 45%,
+      color-mix(in srgb, var(--surface-warm) 30%, transparent) 70%,
+      color-mix(in srgb, var(--surface-warm) 5%, transparent) 90%,
+      transparent 100%
+    ) top / 100% var(--home-background-blend) no-repeat,
     linear-gradient(135deg, #ffffff 0%, #faf8f3 100%);
 }
 
