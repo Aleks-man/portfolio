@@ -238,6 +238,35 @@ describe('App', () => {
     )
   })
 
+  it.each(['/', '/en'])('scrolls to the top on repeated logo clicks at %s', async (path) => {
+    window.history.replaceState({}, '', path)
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
+
+    const logo = screen.getByRole('link', { name: 'Manuylov Studio' })
+    for (let click = 0; click < 2; click += 1) {
+      vi.mocked(window.scrollTo).mockClear()
+      Object.defineProperty(window, 'scrollY', { configurable: true, value: 600 })
+      fireEvent.click(logo)
+      expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
+      expect(window.location.pathname).toBe(path)
+    }
+  })
+
+  it.each(['/services', '/en/services'])('returns home at the top through the logo from %s', async (path) => {
+    window.history.replaceState({}, '', path)
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
+    vi.mocked(window.scrollTo).mockClear()
+
+    fireEvent.click(screen.getByRole('link', { name: 'Manuylov Studio' }))
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe(path.startsWith('/en') ? '/en' : '/')
+      expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
+    })
+  })
+
   it('shows a back-to-top button after scrolling', async () => {
     render(<App />)
 
