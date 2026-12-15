@@ -33,12 +33,24 @@ function createSeoBlock({ language, seo }) {
 
 function stripTemplateSeo(html) {
   const selectors = [
-    'description', 'robots', 'googlebot', 'twitter:card', 'twitter:title',
-    'twitter:description', 'twitter:image',
+    'description',
+    'robots',
+    'googlebot',
+    'twitter:card',
+    'twitter:title',
+    'twitter:description',
+    'twitter:image',
   ]
   const properties = [
-    'og:title', 'og:description', 'og:type', 'og:url', 'og:image',
-    'og:image:alt', 'og:image:width', 'og:image:height', 'og:locale',
+    'og:title',
+    'og:description',
+    'og:type',
+    'og:url',
+    'og:image',
+    'og:image:alt',
+    'og:image:width',
+    'og:image:height',
+    'og:locale',
   ]
 
   let result = html.replace(/\s*<title>[\s\S]*?<\/title>/i, '')
@@ -46,7 +58,10 @@ function stripTemplateSeo(html) {
     result = result.replace(new RegExp(`\\s*<meta[^>]+name=["']${name}["'][^>]*>`, 'gi'), '')
   })
   properties.forEach((property) => {
-    result = result.replace(new RegExp(`\\s*<meta[^>]+property=["']${property}["'][^>]*>`, 'gi'), '')
+    result = result.replace(
+      new RegExp(`\\s*<meta[^>]+property=["']${property}["'][^>]*>`, 'gi'),
+      '',
+    )
   })
   return result
 }
@@ -59,9 +74,10 @@ for (const pathname of prerenderPaths) {
     .replace('<html lang="ru">', `<html lang="${result.language}">`)
     .replace('</head>', `${createSeoBlock(result)}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${result.html}</div>`)
-  const outputPath = pathname === '/'
-    ? resolve(distDirectory, 'index.html')
-    : resolve(distDirectory, pathname.slice(1), 'index.html')
+  const outputPath =
+    pathname === '/'
+      ? resolve(distDirectory, 'index.html')
+      : resolve(distDirectory, pathname.slice(1), 'index.html')
 
   await mkdir(dirname(outputPath), { recursive: true })
   await writeFile(outputPath, document, 'utf8')

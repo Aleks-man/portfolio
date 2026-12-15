@@ -8,9 +8,8 @@ const serverEntry = pathToFileURL(resolve('dist-ssr/entry-server.js')).href
 const { render } = await import(serverEntry)
 
 for (const { language, path: pathname } of localizedPageEntries) {
-  const outputPath = pathname === '/'
-    ? resolve('dist/index.html')
-    : resolve('dist', pathname.slice(1), 'index.html')
+  const outputPath =
+    pathname === '/' ? resolve('dist/index.html') : resolve('dist', pathname.slice(1), 'index.html')
   const html = await readFile(outputPath, 'utf8')
   const { seo } = render(pathname)
   const requirements = [

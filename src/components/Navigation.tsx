@@ -46,23 +46,28 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
   const menuLabel = isMenuOpen
-    ? currentLanguage === 'ru' ? 'Закрыть меню' : 'Close menu'
-    : currentLanguage === 'ru' ? 'Открыть меню' : 'Open menu'
+    ? currentLanguage === 'ru'
+      ? 'Закрыть меню'
+      : 'Close menu'
+    : currentLanguage === 'ru'
+      ? 'Открыть меню'
+      : 'Open menu'
   const currentPath = stripLanguagePrefix(location.pathname).replace(/\/+$/, '') || '/'
-  const currentPage = nav.links.find((link) => (
+  const currentPage = nav.links.find((link) =>
     link.href === '/'
       ? currentPath === '/'
-      : currentPath === link.href || currentPath.startsWith(`${link.href}/`)
-  ))
+      : currentPath === link.href || currentPath.startsWith(`${link.href}/`),
+  )
   const currentProjectSlug = currentPath.startsWith('/projects/')
     ? currentPath.slice('/projects/'.length).split('/')[0]
     : undefined
   const currentProject = currentProjectSlug
     ? projects.find((project) => project.slug === currentProjectSlug)
     : undefined
-  const currentPageLabel = currentProject && currentPage
-    ? `${currentPage.label} / ${currentProject.title}`
-    : currentPage?.label
+  const currentPageLabel =
+    currentProject && currentPage
+      ? `${currentPage.label} / ${currentProject.title}`
+      : currentPage?.label
 
   useEffect(() => {
     if (currentProject) return
@@ -133,7 +138,8 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
   }
 
   const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return
 
     setIsMenuOpen(false)
     if (currentPath !== '/' || location.hash) return
@@ -202,10 +208,21 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
           label={nav.languageLabel}
           onLanguageChange={onLanguageChange}
         />
-        <Link className="nav__contact" to={`${localizePath('/', currentLanguage)}#contact`} onClick={handleContactClick}>{nav.contact}</Link>
+        <Link
+          className="nav__contact"
+          to={`${localizePath('/', currentLanguage)}#contact`}
+          onClick={handleContactClick}
+        >
+          {nav.contact}
+        </Link>
       </div>
 
-      <Link className="nav__quick-contact" to={`${localizePath('/', currentLanguage)}#contact`} aria-label={nav.contact} onClick={handleContactClick}>
+      <Link
+        className="nav__quick-contact"
+        to={`${localizePath('/', currentLanguage)}#contact`}
+        aria-label={nav.contact}
+        onClick={handleContactClick}
+      >
         <MessageCircle aria-hidden="true" />
         <span>{nav.contact}</span>
       </Link>
@@ -239,7 +256,11 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
                 label={nav.languageLabel}
                 onLanguageChange={onLanguageChange}
               />
-              <Link className="nav__contact" to={`${localizePath('/', currentLanguage)}#contact`} onClick={(event) => handleContactClick(event, true)}>
+              <Link
+                className="nav__contact"
+                to={`${localizePath('/', currentLanguage)}#contact`}
+                onClick={(event) => handleContactClick(event, true)}
+              >
                 {nav.projectAction}
                 <MessageCircle size={18} aria-hidden="true" />
               </Link>

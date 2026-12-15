@@ -9,8 +9,7 @@
   border: 1px solid rgba(38, 153, 135, 0.16);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 92% 12%, rgba(114, 219, 201, 0.18), transparent 34%),
-    var(--surface);
+    radial-gradient(circle at 92% 12%, rgba(114, 219, 201, 0.18), transparent 34%), var(--surface);
 }
 
 .service-area__copy h2 {

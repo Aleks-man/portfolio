@@ -22,21 +22,27 @@ export function ServicesFaq({ faq }: ServicesFaqProps) {
           const answerId = `services-faq-answer-${index + 1}`
 
           return (
-          <div className={`services-faq__item${isOpen ? ' is-open' : ''}`} key={item.question}>
-            <button
-              className="services-faq__summary disclosure-trigger"
-              type="button"
-              aria-controls={answerId}
-              aria-expanded={isOpen}
-              onClick={() => disclosures.toggleItem(index)}
-            >
-              <span>{item.question}</span>
-              <i aria-hidden="true" />
-            </button>
-            <div className="services-faq__content disclosure-content" id={answerId} aria-hidden={!isOpen}>
-              <div><p>{item.answer}</p></div>
+            <div className={`services-faq__item${isOpen ? ' is-open' : ''}`} key={item.question}>
+              <button
+                className="services-faq__summary disclosure-trigger"
+                type="button"
+                aria-controls={answerId}
+                aria-expanded={isOpen}
+                onClick={() => disclosures.toggleItem(index)}
+              >
+                <span>{item.question}</span>
+                <i aria-hidden="true" />
+              </button>
+              <div
+                className="services-faq__content disclosure-content"
+                id={answerId}
+                aria-hidden={!isOpen}
+              >
+                <div>
+                  <p>{item.answer}</p>
+                </div>
+              </div>
             </div>
-          </div>
           )
         })}
       </div>

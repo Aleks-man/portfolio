@@ -24,9 +24,12 @@ export function DemoAccess({ access, labels }: DemoAccessProps) {
   const [copiedField, setCopiedField] = useState<CopyField | null>(null)
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => () => {
-    if (resetTimer.current) clearTimeout(resetTimer.current)
-  }, [])
+  useEffect(
+    () => () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current)
+    },
+    [],
+  )
 
   const copyValue = async (field: CopyField, value: string) => {
     try {
@@ -65,7 +68,8 @@ export function DemoAccess({ access, labels }: DemoAccessProps) {
       <div className="project-detail__demo-access-head">
         <span>{labels.title}</span>
         <a href={access.href} target="_blank" rel="noreferrer">
-          {labels.open}<ExternalLink size={15} aria-hidden="true" />
+          {labels.open}
+          <ExternalLink size={15} aria-hidden="true" />
         </a>
       </div>
       <dl>

@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from 'react'
 import Lightbox from 'yet-another-react-lightbox'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
 import 'yet-another-react-lightbox/styles.css'
@@ -32,10 +40,11 @@ export function ProjectLightbox({
   const isZoomedRef = useRef(false)
   const swipeRef = useRef<{ pointerId: number; x: number; y: number } | null>(null)
   const slides = useMemo(
-    () => images.map((src, index) => ({
-      src,
-      alt: `${galleryLabel} — ${index + 1}`,
-    })),
+    () =>
+      images.map((src, index) => ({
+        src,
+        alt: `${galleryLabel} — ${index + 1}`,
+      })),
     [galleryLabel, images],
   )
 
@@ -51,11 +60,23 @@ export function ProjectLightbox({
     root.style.setProperty('--project-lightbox-image-top', `${rect.top - rootRect.top}px`)
     root.style.setProperty('--project-lightbox-image-right', `${rootRect.right - rect.right}px`)
     root.style.setProperty('--project-lightbox-dots-top', `${rect.bottom - rootRect.top + 12}px`)
-    root.style.setProperty('--project-lightbox-dots-left', `${rect.left - rootRect.left + rect.width / 2}px`)
+    root.style.setProperty(
+      '--project-lightbox-dots-left',
+      `${rect.left - rootRect.left + rect.width / 2}px`,
+    )
     root.style.setProperty('--project-lightbox-control-top', `${rect.top - rootRect.top + inset}px`)
-    root.style.setProperty('--project-lightbox-control-right', `${rootRect.right - rect.right + inset}px`)
-    root.style.setProperty('--project-lightbox-control-left', `${rect.left - rootRect.left + inset}px`)
-    root.style.setProperty('--project-lightbox-arrow-top', `${rect.top - rootRect.top + rect.height / 2}px`)
+    root.style.setProperty(
+      '--project-lightbox-control-right',
+      `${rootRect.right - rect.right + inset}px`,
+    )
+    root.style.setProperty(
+      '--project-lightbox-control-left',
+      `${rect.left - rootRect.left + inset}px`,
+    )
+    root.style.setProperty(
+      '--project-lightbox-arrow-top',
+      `${rect.top - rootRect.top + rect.height / 2}px`,
+    )
   }, [])
 
   const scheduleControlPositionUpdate = useCallback(() => {
@@ -90,28 +111,34 @@ export function ProjectLightbox({
     scheduleControlsReveal(root)
   }, [scheduleControlsReveal])
 
-  const handleZoom = useCallback(({ zoom }: { zoom: number }) => {
-    const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
-    if (!root) return
+  const handleZoom = useCallback(
+    ({ zoom }: { zoom: number }) => {
+      const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
+      if (!root) return
 
-    const isZoomed = zoom > 1.01
-    if (isZoomed === isZoomedRef.current) return
+      const isZoomed = zoom > 1.01
+      if (isZoomed === isZoomedRef.current) return
 
-    isZoomedRef.current = isZoomed
-    root.classList.toggle('is-zoomed', isZoomed)
+      isZoomedRef.current = isZoomed
+      root.classList.toggle('is-zoomed', isZoomed)
 
-    if (isZoomed && controlsTimerRef.current !== null) {
-      window.clearTimeout(controlsTimerRef.current)
-      controlsTimerRef.current = null
-    }
+      if (isZoomed && controlsTimerRef.current !== null) {
+        window.clearTimeout(controlsTimerRef.current)
+        controlsTimerRef.current = null
+      }
 
-    if (!isZoomed) scheduleControlPositionUpdate()
-  }, [scheduleControlPositionUpdate])
+      if (!isZoomed) scheduleControlPositionUpdate()
+    },
+    [scheduleControlPositionUpdate],
+  )
 
-  const handleView = useCallback(({ index }: { index: number }) => {
-    setCurrentIndex(index)
-    scheduleControlPositionUpdate()
-  }, [scheduleControlPositionUpdate])
+  const handleView = useCallback(
+    ({ index }: { index: number }) => {
+      setCurrentIndex(index)
+      scheduleControlPositionUpdate()
+    },
+    [scheduleControlPositionUpdate],
+  )
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     const target = event.target
@@ -137,7 +164,10 @@ export function ProjectLightbox({
 
   const handleControlsClick = (event: MouseEvent<HTMLDivElement>) => {
     const target = event.target
-    if (target instanceof Element && target.closest('.yarl__navigation_prev, .yarl__navigation_next')) {
+    if (
+      target instanceof Element &&
+      target.closest('.yarl__navigation_prev, .yarl__navigation_next')
+    ) {
       hideControlsDuringTransition()
     }
   }
@@ -148,7 +178,8 @@ export function ProjectLightbox({
       const target = event.target
       if (target instanceof HTMLImageElement && target.closest(LIGHTBOX_SELECTOR)) {
         const root = document.querySelector<HTMLElement>(LIGHTBOX_SELECTOR)
-        if (root?.style.getPropertyValue('--project-lightbox-control-top')) scheduleControlPositionUpdate()
+        if (root?.style.getPropertyValue('--project-lightbox-control-top'))
+          scheduleControlPositionUpdate()
         else updateControlPositions()
       }
     }

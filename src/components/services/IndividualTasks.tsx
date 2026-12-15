@@ -17,7 +17,10 @@ export function IndividualTasks({ tasks, telegramHref }: IndividualTasksProps) {
       </header>
       <ul className="individual-tasks__list">
         {tasks.items.map((task) => {
-          const inquiryHref = createTelegramInquiryUrl(telegramHref, tasks.message.replace('{task}', task))
+          const inquiryHref = createTelegramInquiryUrl(
+            telegramHref,
+            tasks.message.replace('{task}', task),
+          )
           return (
             <li key={task}>
               <a

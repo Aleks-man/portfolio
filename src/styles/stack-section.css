@@ -69,7 +69,9 @@
   font-weight: 650;
   text-align: left;
   cursor: help;
-  transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+  transition:
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .stack-tag:focus-visible,

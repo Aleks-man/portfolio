@@ -1,4 +1,12 @@
-import { Check, Globe2, LayoutDashboard, PanelsTopLeft, SearchCheck, ServerCog, Wrench } from 'lucide-react'
+import {
+  Check,
+  Globe2,
+  LayoutDashboard,
+  PanelsTopLeft,
+  SearchCheck,
+  ServerCog,
+  Wrench,
+} from 'lucide-react'
 import type { PortfolioContent, ServiceIconId } from '../../content/portfolio'
 
 type ServicesOverviewProps = {
@@ -23,7 +31,9 @@ export function ServicesOverview({ services }: ServicesOverviewProps) {
 
           return (
             <article className="service-offer" id={`service-${service.id}`} key={service.id}>
-              <div className="service-offer__icon"><Icon size={26} aria-hidden="true" /></div>
+              <div className="service-offer__icon">
+                <Icon size={26} aria-hidden="true" />
+              </div>
               <div className="service-offer__copy">
                 <h2>{service.title}</h2>
                 <p>{service.description}</p>
@@ -36,7 +46,10 @@ export function ServicesOverview({ services }: ServicesOverviewProps) {
                 <span>{services.includesLabel}</span>
                 <ul>
                   {service.includes.map((item) => (
-                    <li key={item}><Check size={15} aria-hidden="true" />{item}</li>
+                    <li key={item}>
+                      <Check size={15} aria-hidden="true" />
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -49,7 +62,10 @@ export function ServicesOverview({ services }: ServicesOverviewProps) {
         <p id="service-deliverables-title">{services.deliverables.label}</p>
         <ul>
           {services.deliverables.items.map((item) => (
-            <li key={item}><Check size={16} aria-hidden="true" />{item}</li>
+            <li key={item}>
+              <Check size={16} aria-hidden="true" />
+              {item}
+            </li>
           ))}
         </ul>
       </section>

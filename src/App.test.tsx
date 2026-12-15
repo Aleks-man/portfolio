@@ -26,10 +26,12 @@ describe('App', () => {
   it('renders Russian by default', async () => {
     render(<App />)
 
-    expect(await screen.findByRole('heading', {
-      level: 1,
-      name: 'Разрабатываю сайты и веб-приложения.',
-    })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Разрабатываю сайты и веб-приложения.',
+      }),
+    ).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('lang', 'ru')
   })
 
@@ -38,10 +40,12 @@ describe('App', () => {
 
     render(<App />)
 
-    expect(await screen.findByRole('heading', {
-      level: 1,
-      name: 'I build websites and web applications.',
-    })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'I build websites and web applications.',
+      }),
+    ).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('lang', 'en')
   })
 
@@ -54,11 +58,7 @@ describe('App', () => {
 
     fireEvent.click(await screen.findByRole('link', { name: 'Discuss a project' }))
 
-    expect(ym).toHaveBeenCalledWith(
-      yandexMetrikaCounterId,
-      'reachGoal',
-      metrikaGoals.telegram,
-    )
+    expect(ym).toHaveBeenCalledWith(yandexMetrikaCounterId, 'reachGoal', metrikaGoals.telegram)
   })
 
   it('navigates to the localized URL when the language changes', async () => {
@@ -66,10 +66,12 @@ describe('App', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'EN' }))
 
-    expect(await screen.findByRole('heading', {
-      level: 1,
-      name: 'I build websites and web applications.',
-    })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'I build websites and web applications.',
+      }),
+    ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/en')
   })
 
@@ -78,13 +80,18 @@ describe('App', () => {
 
     render(<App />)
 
-    expect(await screen.findByRole('heading', {
-      level: 1,
-      name: 'Страница не найдена',
-    })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Страница не найдена',
+      }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Вернуться на главную' })).toHaveAttribute('href', '/')
     await waitFor(() => {
-      expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
+      expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex, nofollow',
+      )
     })
   })
 
@@ -93,10 +100,12 @@ describe('App', () => {
 
     render(<App />)
 
-    expect(await screen.findByRole('heading', {
-      level: 1,
-      name: "Gentleman's Room",
-    })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: "Gentleman's Room",
+      }),
+    ).toBeInTheDocument()
     expect(document.title).toBe("Gentleman's Room — Manuylov Studio")
     expect(document.querySelector('meta[property="og:type"]')).toHaveAttribute('content', 'article')
     expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute(
@@ -132,7 +141,9 @@ describe('App', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Share project' }))
 
     await waitFor(() => {
-      expect(writeText).toHaveBeenCalledWith(expect.stringMatching(/\/en\/projects\/gentlemans-room$/))
+      expect(writeText).toHaveBeenCalledWith(
+        expect.stringMatching(/\/en\/projects\/gentlemans-room$/),
+      )
     })
     expect(share).not.toHaveBeenCalled()
     expect(screen.getByRole('button', { name: 'Link copied' })).toBeInTheDocument()
@@ -184,16 +195,22 @@ describe('App', () => {
 
     render(<App />)
 
-    expect(await screen.findByRole('heading', {
-      level: 1,
-      name: 'Разработка сайтов, веб-сервисов и интеграций.',
-    })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: 'Разработка сайтов, веб-сервисов и интеграций.',
+      }),
+    ).toBeInTheDocument()
 
     await waitFor(() => {
       const structuredData = document.querySelector<HTMLScriptElement>('#seo-structured-data')
       const schema = JSON.parse(structuredData?.textContent || '{}')
-      const service = schema['@graph']?.find((item: { '@type': string }) => item['@type'] === 'Service')
-      const person = schema['@graph']?.find((item: { '@type': string }) => item['@type'] === 'Person')
+      const service = schema['@graph']?.find(
+        (item: { '@type': string }) => item['@type'] === 'Service',
+      )
+      const person = schema['@graph']?.find(
+        (item: { '@type': string }) => item['@type'] === 'Person',
+      )
 
       expect(service).toMatchObject({
         name: 'Разработка и поддержка сайтов',
@@ -221,9 +238,11 @@ describe('App', () => {
 
     render(<App />)
 
-    fireEvent.click(await screen.findByRole('button', {
-      name: "Open image: Gentleman's Room, Project cover",
-    }))
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: "Open image: Gentleman's Room, Project cover",
+      }),
+    )
 
     const dialog = await screen.findByRole('dialog', { name: 'Project screens' })
     const firstImage = within(dialog).getByRole('img', { name: /Project screens.*1/ })
@@ -253,19 +272,22 @@ describe('App', () => {
     }
   })
 
-  it.each(['/services', '/en/services'])('returns home at the top through the logo from %s', async (path) => {
-    window.history.replaceState({}, '', path)
-    render(<App />)
-    await screen.findByRole('heading', { level: 1 })
-    vi.mocked(window.scrollTo).mockClear()
+  it.each(['/services', '/en/services'])(
+    'returns home at the top through the logo from %s',
+    async (path) => {
+      window.history.replaceState({}, '', path)
+      render(<App />)
+      await screen.findByRole('heading', { level: 1 })
+      vi.mocked(window.scrollTo).mockClear()
 
-    fireEvent.click(screen.getByRole('link', { name: 'Manuylov Studio' }))
+      fireEvent.click(screen.getByRole('link', { name: 'Manuylov Studio' }))
 
-    await waitFor(() => {
-      expect(window.location.pathname).toBe(path.startsWith('/en') ? '/en' : '/')
-      expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
-    })
-  })
+      await waitFor(() => {
+        expect(window.location.pathname).toBe(path.startsWith('/en') ? '/en' : '/')
+        expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
+      })
+    },
+  )
 
   it('shows a back-to-top button after scrolling', async () => {
     render(<App />)

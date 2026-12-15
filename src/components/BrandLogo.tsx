@@ -20,10 +20,25 @@ export function BrandLogo({ className }: BrandLogoProps) {
           <rect x="60" y="14" width="8" height="8" rx="2" fill="#E45F52" />
         </g>
         <g fill="#151817">
-          <text x="92" y="42" fontFamily="Satoshi, Segoe UI, sans-serif" fontSize="27" fontWeight="900" letterSpacing="-1.15">
+          <text
+            x="92"
+            y="42"
+            fontFamily="Satoshi, Segoe UI, sans-serif"
+            fontSize="27"
+            fontWeight="900"
+            letterSpacing="-1.15"
+          >
             MANUYLOV
           </text>
-          <text x="92" y="70" fill="#0F766E" fontFamily="Satoshi, Segoe UI, sans-serif" fontSize="18" fontWeight="500" letterSpacing="-0.15">
+          <text
+            x="92"
+            y="70"
+            fill="#0F766E"
+            fontFamily="Satoshi, Segoe UI, sans-serif"
+            fontSize="18"
+            fontWeight="500"
+            letterSpacing="-0.15"
+          >
             WEB &amp; APP DEVELOPMENT
           </text>
         </g>

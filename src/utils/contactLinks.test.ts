@@ -3,7 +3,9 @@ import { createTelegramInquiryUrl } from './contactLinks'
 
 describe('createTelegramInquiryUrl', () => {
   it('preserves the account and existing URL parameters', () => {
-    const result = new URL(createTelegramInquiryUrl('https://t.me/example?source=portfolio', 'Hello'))
+    const result = new URL(
+      createTelegramInquiryUrl('https://t.me/example?source=portfolio', 'Hello'),
+    )
     expect(result.origin + result.pathname).toBe('https://t.me/example')
     expect(result.searchParams.get('source')).toBe('portfolio')
     expect(result.searchParams.get('text')).toBe('Hello')

@@ -151,7 +151,9 @@
   font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: none;
-  transition: color var(--duration-fast) ease, background var(--duration-fast) ease;
+  transition:
+    color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
 }
 
 .nav__menu-button,
@@ -314,7 +316,7 @@
     height: 6px;
     border-top: 1.5px solid var(--muted-2);
     border-right: 1.5px solid var(--muted-2);
-    opacity: .6;
+    opacity: 0.6;
     transform: translateY(-50%) rotate(45deg);
     pointer-events: none;
   }
@@ -334,7 +336,12 @@
     right: 14px;
     left: 14px;
     height: 1px;
-    background: linear-gradient(90deg, rgba(21, 24, 23, 0.12), rgba(21, 24, 23, 0.04) 60%, transparent);
+    background: linear-gradient(
+      90deg,
+      rgba(21, 24, 23, 0.12),
+      rgba(21, 24, 23, 0.04) 60%,
+      transparent
+    );
     pointer-events: none;
   }
 
@@ -451,13 +458,21 @@
 }
 
 @keyframes nav-backdrop-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes nav-backdrop-exit {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 .back-to-top {

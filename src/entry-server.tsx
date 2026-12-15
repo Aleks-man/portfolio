@@ -62,15 +62,15 @@ export function render(pathname: string): PrerenderResult {
 const contentProjectSlugs = content.ru.projects.items.map(({ slug }) => slug)
 
 if (
-  projectSlugs.length !== contentProjectSlugs.length
-  || projectSlugs.some((slug, index) => slug !== contentProjectSlugs[index])
+  projectSlugs.length !== contentProjectSlugs.length ||
+  projectSlugs.some((slug, index) => slug !== contentProjectSlugs[index])
 ) {
   throw new Error('Project routes and Russian project content are out of sync')
 }
 
 if (
-  content.en.projects.items.length !== contentProjectSlugs.length
-  || content.en.projects.items.some(({ slug }, index) => slug !== contentProjectSlugs[index])
+  content.en.projects.items.length !== contentProjectSlugs.length ||
+  content.en.projects.items.some(({ slug }, index) => slug !== contentProjectSlugs[index])
 ) {
   throw new Error('Russian and English project content are out of sync')
 }

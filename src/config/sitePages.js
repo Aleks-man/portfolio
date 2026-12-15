@@ -1,11 +1,6 @@
 /** @typedef {'en' | 'ru'} SiteLanguage */
 
-export const staticPagePaths = Object.freeze([
-  '/',
-  '/services',
-  '/projects',
-  '/about',
-])
+export const staticPagePaths = Object.freeze(['/', '/services', '/projects', '/about'])
 
 export const projectSlugs = Object.freeze([
   'gentlemans-room',
@@ -30,12 +25,13 @@ export function getLocalizedPagePath(path, language) {
 }
 
 export const localizedPageEntries = Object.freeze(
-  basePagePaths.flatMap((basePath) => /** @type {const} */ ([
-    { basePath, language: 'ru', path: getLocalizedPagePath(basePath, 'ru') },
-    { basePath, language: 'en', path: getLocalizedPagePath(basePath, 'en') },
-  ])),
+  basePagePaths.flatMap(
+    (basePath) =>
+      /** @type {const} */ ([
+        { basePath, language: 'ru', path: getLocalizedPagePath(basePath, 'ru') },
+        { basePath, language: 'en', path: getLocalizedPagePath(basePath, 'en') },
+      ]),
+  ),
 )
 
-export const prerenderPaths = Object.freeze(
-  localizedPageEntries.map(({ path }) => path),
-)
+export const prerenderPaths = Object.freeze(localizedPageEntries.map(({ path }) => path))

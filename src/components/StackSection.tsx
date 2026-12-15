@@ -46,11 +46,12 @@ export function StackSection({ stack }: StackSectionProps) {
     const viewportInset = 14
     const leftEdge = tooltipCenter - tooltipWidth / 2
     const rightEdge = tooltipCenter + tooltipWidth / 2
-    const shift = leftEdge < viewportInset
-      ? viewportInset - leftEdge
-      : rightEdge > window.innerWidth - viewportInset
-        ? window.innerWidth - viewportInset - rightEdge
-        : 0
+    const shift =
+      leftEdge < viewportInset
+        ? viewportInset - leftEdge
+        : rightEdge > window.innerWidth - viewportInset
+          ? window.innerWidth - viewportInset - rightEdge
+          : 0
 
     button.style.setProperty('--stack-tooltip-shift', `${shift}px`)
   }
@@ -84,7 +85,11 @@ export function StackSection({ stack }: StackSectionProps) {
               >
                 <Icon size={22} aria-hidden="true" />
                 <h3>{group.title}</h3>
-                <span className="stack-tooltip stack-tooltip--group" id={groupTooltipId} role="tooltip">
+                <span
+                  className="stack-tooltip stack-tooltip--group"
+                  id={groupTooltipId}
+                  role="tooltip"
+                >
                   <strong>{group.title}</strong>
                   <span>{stack.groupDescriptions[group.id]}</span>
                 </span>

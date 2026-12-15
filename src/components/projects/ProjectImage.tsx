@@ -6,7 +6,13 @@ type ProjectImageProps = {
   loading?: 'eager' | 'lazy'
 }
 
-export function ProjectImage({ image, thumbnail, thumbnailSmall, alt = '', loading = 'lazy' }: ProjectImageProps) {
+export function ProjectImage({
+  image,
+  thumbnail,
+  thumbnailSmall,
+  alt = '',
+  loading = 'lazy',
+}: ProjectImageProps) {
   return (
     <picture>
       {thumbnail && (

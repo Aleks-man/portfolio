@@ -6,7 +6,11 @@ type ServicePricingProps = {
 
 export function ServicePricing({ pricing }: ServicePricingProps) {
   return (
-    <section className="service-pricing" id="service-pricing" aria-labelledby="service-pricing-title">
+    <section
+      className="service-pricing"
+      id="service-pricing"
+      aria-labelledby="service-pricing-title"
+    >
       <div className="service-pricing__heading">
         <div>
           <p className="section__kicker">{pricing.kicker}</p>
