@@ -1,4 +1,4 @@
-import { ProjectImage } from '../projects/ProjectImage'
+import { FeaturedProjectCard } from '../projects/FeaturedProjectCard'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { PortfolioContent } from '../../content/portfolio'
@@ -25,47 +25,12 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         {projects.items
           .filter((project) => project.slug === 'gentlemans-room' || project.slug === 'kuda-krym')
           .map((project, index) => (
-            <Link
-              className={`project-case${index === 0 ? ' project-case--featured' : ''}`}
-              to={localizePath(`/projects/${project.slug}`, language)}
-              aria-label={`${projects.page.detailsAction}: ${project.title}`}
-              key={project.title}
-            >
-              <div className="project-preview">
-                <ProjectImage
-                  image={project.cover}
-                  thumbnail={project.thumbnail}
-                  thumbnailSmall={project.thumbnailSmall}
-                  alt={project.title}
-                />
-              </div>
-              <div className="project-case__body">
-                <div className="project-case__meta">
-                  <span>{index + 1}</span>
-                  <span>{project.type}</span>
-                  <span>{project.status}</span>
-                </div>
-                <h3>{project.title}</h3>
-                <div className="project-case__summary">
-                  <span>{projects.page.resultLabel}</span>
-                  <p>{project.result}</p>
-                  <ul className="project-case__features">
-                    {project.features.slice(0, 2).map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-                <span className="project-case__cta text-link">
-                  {projects.page.detailsAction}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </span>
-                <div className="tags">
-                  {project.stack.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-              </div>
-            </Link>
+            <FeaturedProjectCard
+              key={project.slug}
+              project={project}
+              index={index}
+              labels={projects.page}
+            />
           ))}
       </div>
       <div className="project-showcase__footer">
