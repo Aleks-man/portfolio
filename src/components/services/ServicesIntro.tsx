@@ -20,7 +20,11 @@ export function ServicesIntro({ services }: ServicesIntroProps) {
       <p className="services-page__lead">{services.lead}</p>
       <p className="services-page__client-note">{services.clientNote}</p>
       <nav className="service-navigation" aria-label={navigation.label}>
-        {links.map((link) => <a href={link.href} key={link.href}>{link.label}</a>)}
+        {links.map((link) => (
+          <a href={link.href} key={link.href}>
+            {link.label}
+          </a>
+        ))}
       </nav>
     </header>
   )

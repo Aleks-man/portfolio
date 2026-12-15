@@ -34,11 +34,7 @@ import {
   SiVite,
 } from 'react-icons/si'
 import type { PortfolioContent, StackIconId } from '../../content/portfolio'
-import {
-  JavaScriptIcon,
-  TypeScriptIcon,
-  type StackItemIconProps,
-} from './TechnologyBadgeIcons'
+import { JavaScriptIcon, TypeScriptIcon, type StackItemIconProps } from './TechnologyBadgeIcons'
 
 type StackItem = PortfolioContent['stack']['groups'][number]['items'][number]
 type StackItemIcon = ComponentType<StackItemIconProps>

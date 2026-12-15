@@ -60,22 +60,16 @@ export function PortfolioRoutes({
           <Route
             key={path}
             path={path}
-            element={(
-              <Page
-                portfolio={portfolio}
-                preloadProjectDetailPage={preloadProjectDetailPage}
-              />
-            )}
+            element={
+              <Page portfolio={portfolio} preloadProjectDetailPage={preloadProjectDetailPage} />
+            }
           />
         ))
       })}
       {redirects.map(({ from, to }) => (
         <Route key={from} path={from} element={<Navigate to={to} replace />} />
       ))}
-      <Route
-        path="*"
-        element={<NotFoundPage language={language} portfolio={portfolio} />}
-      />
+      <Route path="*" element={<NotFoundPage language={language} portfolio={portfolio} />} />
     </Routes>
   )
 }

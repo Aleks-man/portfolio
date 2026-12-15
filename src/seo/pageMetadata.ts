@@ -39,11 +39,7 @@ function getPageUrl(origin: string, path: string) {
   return `${origin}${path === '/' ? '/' : `${path.replace(/\/$/, '')}/`}`
 }
 
-function getStaticSeo(
-  basePath: string,
-  language: Language,
-  portfolio: PortfolioContent,
-) {
+function getStaticSeo(basePath: string, language: Language, portfolio: PortfolioContent) {
   const isRussian = language === 'ru'
 
   if (basePath === '/services') {
@@ -150,8 +146,18 @@ function createServiceSchema(
     mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
     provider: { '@id': `${origin}/#person` },
     serviceType: isRussian
-      ? ['Создание сайтов', 'Разработка веб-приложений', 'Доработка и техническая поддержка сайтов', 'Backend, API и интеграции']
-      : ['Website development', 'Web application development', 'Website improvements and technical support', 'Backend, APIs, and integrations'],
+      ? [
+          'Создание сайтов',
+          'Разработка веб-приложений',
+          'Доработка и техническая поддержка сайтов',
+          'Backend, API и интеграции',
+        ]
+      : [
+          'Website development',
+          'Web application development',
+          'Website improvements and technical support',
+          'Backend, APIs, and integrations',
+        ],
     areaServed: [
       { '@type': 'City', name: isRussian ? 'Симферополь' : 'Simferopol' },
       { '@type': 'City', name: isRussian ? 'Севастополь' : 'Sevastopol' },
@@ -188,9 +194,7 @@ export function createPageMetadata({
   const russianUrl = getPageUrl(origin, localizePath(basePath, 'ru'))
   const englishUrl = getPageUrl(origin, localizePath(basePath, 'en'))
   const imageUrl = new URL(overrides.image || defaultSeo.image, `${origin}/`).href
-  const robots = overrides.noIndex
-    ? 'noindex, nofollow'
-    : 'index, follow, max-image-preview:large'
+  const robots = overrides.noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebSite',

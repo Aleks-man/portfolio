@@ -29,8 +29,14 @@ export function HomeStartSection({ start, pricing, telegramHref }: HomeStartSect
             <h3>{item.title}</h3>
             <p>{item.description}</p>
             <dl>
-              <div><dt>{pricing.priceLabel}</dt><dd>{item.price}</dd></div>
-              <div><dt>{pricing.timelineLabel}</dt><dd>{item.timeline}</dd></div>
+              <div>
+                <dt>{pricing.priceLabel}</dt>
+                <dd>{item.price}</dd>
+              </div>
+              <div>
+                <dt>{pricing.timelineLabel}</dt>
+                <dd>{item.timeline}</dd>
+              </div>
             </dl>
           </article>
         ))}

@@ -1,11 +1,11 @@
-import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import type { PortfolioContent } from "../content/portfolio";
-import { TelegramIcon, WhatsAppIcon } from "./icons/MessengerIcons";
-import { metrikaGoals, reachMetrikaGoal } from "../analytics/yandexMetrika";
+import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import type { PortfolioContent } from '../content/portfolio'
+import { TelegramIcon, WhatsAppIcon } from './icons/MessengerIcons'
+import { metrikaGoals, reachMetrikaGoal } from '../analytics/yandexMetrika'
 
 type ContactSectionProps = {
-  contact: PortfolioContent["contact"];
-};
+  contact: PortfolioContent['contact']
+}
 
 export function ContactSection({ contact }: ContactSectionProps) {
   return (
@@ -56,7 +56,11 @@ export function ContactSection({ contact }: ContactSectionProps) {
         </div>
         <div className="contact__group">
           <p>{contact.email}</p>
-          <a className="contact__email" href={contact.emailHref} onClick={() => reachMetrikaGoal(metrikaGoals.email)}>
+          <a
+            className="contact__email"
+            href={contact.emailHref}
+            onClick={() => reachMetrikaGoal(metrikaGoals.email)}
+          >
             <Mail aria-hidden="true" />
             {contact.emailAddress}
           </a>
@@ -73,5 +77,5 @@ export function ContactSection({ contact }: ContactSectionProps) {
         </div>
       </div>
     </section>
-  );
+  )
 }

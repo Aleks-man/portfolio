@@ -14,18 +14,20 @@ if (parsedSiteUrl.protocol !== 'https:') {
 
 const pageUrl = (path) => `${siteUrl}${path === '/' ? '/' : `${path.replace(/\/$/, '')}/`}`
 
-const urlEntries = localizedPageEntries.map(({ basePath, path }) => {
-  const russianUrl = pageUrl(basePath)
-  const englishUrl = pageUrl(basePath === '/' ? '/en' : `/en${basePath}`)
-  const currentPageUrl = pageUrl(path)
+const urlEntries = localizedPageEntries
+  .map(({ basePath, path }) => {
+    const russianUrl = pageUrl(basePath)
+    const englishUrl = pageUrl(basePath === '/' ? '/en' : `/en${basePath}`)
+    const currentPageUrl = pageUrl(path)
 
-  return `  <url>
+    return `  <url>
     <loc>${escapeXml(currentPageUrl)}</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="${escapeXml(russianUrl)}" />
     <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(englishUrl)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(russianUrl)}" />
   </url>`
-}).join('\n')
+  })
+  .join('\n')
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

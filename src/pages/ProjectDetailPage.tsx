@@ -25,16 +25,20 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
 
   useDocumentMetadata(portfolio)
 
-  useEffect(() => () => {
-    if (shareResetTimer.current) clearTimeout(shareResetTimer.current)
-  }, [])
+  useEffect(
+    () => () => {
+      if (shareResetTimer.current) clearTimeout(shareResetTimer.current)
+    },
+    [],
+  )
 
   if (!project) return <Navigate to={localizePath('/projects', language)} replace />
 
   const { projects } = portfolio
   const projectIndex = projects.items.findIndex((item) => item.slug === project.slug)
   const previousProject = projectIndex > 0 ? projects.items[projectIndex - 1] : null
-  const nextProject = projectIndex < projects.items.length - 1 ? projects.items[projectIndex + 1] : null
+  const nextProject =
+    projectIndex < projects.items.length - 1 ? projects.items[projectIndex + 1] : null
   const lightboxImages = [project.cover, ...project.gallery.map((image) => image.src)]
   const inquiryHref = createTelegramInquiryUrl(
     portfolio.contact.telegramHref,
@@ -49,9 +53,9 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
     }
 
     const canUseNativeShare = Boolean(
-      'share' in navigator
-      && window.matchMedia?.('(pointer: coarse)').matches
-      && navigator.canShare(shareData),
+      'share' in navigator &&
+      window.matchMedia?.('(pointer: coarse)').matches &&
+      navigator.canShare(shareData),
     )
 
     if (canUseNativeShare) {
@@ -76,7 +80,10 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
   return (
     <div className="project-detail" id="top">
       <header className="project-detail__hero">
-        <Link className="project-detail__back" to={localizePath('/projects', language)}><ArrowLeft size={18} />{projects.page.backAction}</Link>
+        <Link className="project-detail__back" to={localizePath('/projects', language)}>
+          <ArrowLeft size={18} />
+          {projects.page.backAction}
+        </Link>
         <div className="project-detail__heading">
           <div>
             <p className="section__kicker">{project.type}</p>
@@ -97,9 +104,18 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
           <p>{project.solution}</p>
         </div>
         <div className="project-detail__facts">
-          <div><span>{projects.page.roleLabel}</span><strong>{project.role}</strong></div>
-          <div><span>{projects.page.yearLabel}</span><strong>{project.year}</strong></div>
-          <div><span>{projects.page.statusLabel}</span><strong>{project.status}</strong></div>
+          <div>
+            <span>{projects.page.roleLabel}</span>
+            <strong>{project.role}</strong>
+          </div>
+          <div>
+            <span>{projects.page.yearLabel}</span>
+            <strong>{project.year}</strong>
+          </div>
+          <div>
+            <span>{projects.page.statusLabel}</span>
+            <strong>{project.status}</strong>
+          </div>
         </div>
         <button
           className="project-detail__cover-button"
@@ -107,7 +123,15 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
           aria-label={`${projects.page.openImageLabel}: ${project.title}, ${projects.page.coverImageLabel}`}
           onClick={() => lightbox.open(0)}
         >
-          <img className="project-detail__cover" src={project.cover} alt={`${project.title} — ${projects.page.coverImageLabel}`} width="1906" height="917" decoding="async" fetchPriority="high" />
+          <img
+            className="project-detail__cover"
+            src={project.cover}
+            alt={`${project.title} — ${projects.page.coverImageLabel}`}
+            width="1906"
+            height="917"
+            decoding="async"
+            fetchPriority="high"
+          />
         </button>
       </header>
 
@@ -136,11 +160,23 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
           </div>
           <div className="project-detail__features">
             <h3>{projects.page.featuresLabel}</h3>
-            <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-            <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+            <ul>
+              {project.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+            <div className="tags">
+              {project.stack.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
             <div className="project-detail__actions">
               <button className="project-detail__share" type="button" onClick={handleShare}>
-                {shareCopied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}
+                {shareCopied ? (
+                  <Check size={17} aria-hidden="true" />
+                ) : (
+                  <Share2 size={17} aria-hidden="true" />
+                )}
                 <span aria-live="polite">
                   {shareCopied ? projects.page.shareCopied : projects.page.shareAction}
                 </span>
@@ -164,7 +200,10 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
         </section>
 
         <section className="project-detail__gallery" aria-label={projects.page.galleryLabel}>
-          <div className="project-detail__gallery-head"><p className="section__kicker">{projects.page.galleryLabel}</p><span>{project.gallery.length}</span></div>
+          <div className="project-detail__gallery-head">
+            <p className="section__kicker">{projects.page.galleryLabel}</p>
+            <span>{project.gallery.length}</span>
+          </div>
           {project.gallery.map((image, index) => (
             <figure key={image.src}>
               <button
@@ -173,7 +212,14 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
                 aria-label={`${projects.page.openImageLabel}: ${project.title} — ${image.caption}`}
                 onClick={() => lightbox.open(index + 1)}
               >
-                <img src={image.src} alt={`${project.title} — ${image.caption}`} width="1906" height="917" loading="lazy" decoding="async" />
+                <img
+                  src={image.src}
+                  alt={`${project.title} — ${image.caption}`}
+                  width="1906"
+                  height="917"
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
               <figcaption>{image.caption}</figcaption>
             </figure>
@@ -197,7 +243,11 @@ export function ProjectDetailPage({ portfolio }: ProjectDetailPageProps) {
           </a>
         </section>
 
-        <ProjectNavigation page={projects.page} previousProject={previousProject} nextProject={nextProject} />
+        <ProjectNavigation
+          page={projects.page}
+          previousProject={previousProject}
+          nextProject={nextProject}
+        />
       </div>
       {lightbox.activeIndex !== null && (
         <ProjectLightbox

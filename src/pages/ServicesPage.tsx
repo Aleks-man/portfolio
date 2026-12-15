@@ -25,10 +25,19 @@ export function ServicesPage({ portfolio }: ServicesPageProps) {
       <ServicesIntro services={portfolio.servicesPage} />
       <ServicePricing pricing={portfolio.servicesPage.pricing} />
       <ServicesOverview services={portfolio.servicesPage} />
-      <IndividualTasks tasks={portfolio.servicesPage.individualTasks} telegramHref={portfolio.contact.telegramHref} />
-      <ServiceSupport support={portfolio.servicesPage.support} telegramHref={portfolio.contact.telegramHref} />
+      <IndividualTasks
+        tasks={portfolio.servicesPage.individualTasks}
+        telegramHref={portfolio.contact.telegramHref}
+      />
+      <ServiceSupport
+        support={portfolio.servicesPage.support}
+        telegramHref={portfolio.contact.telegramHref}
+      />
       <ServiceAreaSection area={portfolio.servicesPage.serviceArea} />
-      <ServiceStartSection start={portfolio.servicesPage.start} telegramHref={portfolio.contact.telegramHref} />
+      <ServiceStartSection
+        start={portfolio.servicesPage.start}
+        telegramHref={portfolio.contact.telegramHref}
+      />
       <ProcessSection process={portfolio.process} />
       <ServicesFaq faq={portfolio.servicesPage.faq} />
     </div>

@@ -64,11 +64,9 @@
   --shadow-soft: 0 14px 38px rgba(12, 15, 14, 0.055);
   --shadow-card-hover: 0 18px 46px rgba(12, 15, 14, 0.075);
   --shadow-card: 0 24px 70px rgba(12, 15, 14, 0.09);
-  --shadow-interactive-card:
-    0 18px 44px rgba(12, 15, 14, 0.11),
-    0 3px 10px rgba(12, 15, 14, 0.055);
+  --shadow-interactive-card: 0 18px 44px rgba(12, 15, 14, 0.11), 0 3px 10px rgba(12, 15, 14, 0.055);
   --shadow-coral: 0 14px 36px rgba(228, 95, 82, 0.24);
-  --font-sans: 'Satoshi', "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: 'Satoshi', 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-display: var(--font-sans);
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;

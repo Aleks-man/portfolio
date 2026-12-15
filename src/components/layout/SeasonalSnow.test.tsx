@@ -7,11 +7,14 @@ describe('SeasonalSnow', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-12-12T12:00:00+03:00'))
-    vi.stubGlobal('matchMedia', vi.fn(() => ({
-      matches: false,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    })))
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    )
   })
 
   afterEach(() => {
@@ -36,7 +39,8 @@ describe('SeasonalSnow', () => {
   })
 
   it.each(['2026-11-30T23:59:59+03:00', '2027-03-01T00:00:00+03:00'])(
-    'stays hidden outside the season at %s', (date) => {
+    'stays hidden outside the season at %s',
+    (date) => {
       vi.setSystemTime(new Date(date))
       const { container } = render(<SeasonalSnow />)
       expect(container).toBeEmptyDOMElement()
@@ -54,12 +58,20 @@ describe('SeasonalSnow', () => {
     let onChange: () => void = () => {}
     const preference = {
       matches: false,
-      addEventListener: vi.fn((_event: string, listener: () => void) => { onChange = listener }),
+      addEventListener: vi.fn((_event: string, listener: () => void) => {
+        onChange = listener
+      }),
       removeEventListener: vi.fn(),
     }
-    vi.stubGlobal('matchMedia', vi.fn(() => preference))
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => preference),
+    )
     const { container, unmount } = render(<SeasonalSnow />)
-    act(() => { preference.matches = true; onChange() })
+    act(() => {
+      preference.matches = true
+      onChange()
+    })
     expect(container).toBeEmptyDOMElement()
     unmount()
     expect(preference.removeEventListener).toHaveBeenCalledWith('change', onChange)

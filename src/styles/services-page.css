@@ -261,7 +261,6 @@
     margin-top: 22px;
     font-size: 1rem;
   }
-
 }
 
 @media (max-width: 480px) {
@@ -320,7 +319,6 @@
   .service-offer__includes ul {
     grid-template-columns: 1fr;
   }
-
 }
 
 .services-page__client-note {

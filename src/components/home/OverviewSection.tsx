@@ -20,30 +20,32 @@ export function OverviewSection({ overview }: OverviewSectionProps) {
           const contentId = `overview-description-${index + 1}`
 
           return (
-          <li className="overview-list__item" key={service.title}>
-            <div className={`overview-list__details${isOpen ? ' is-open' : ''}`}>
-              <button
-                className="overview-list__summary disclosure-trigger"
-                type="button"
-                aria-controls={contentId}
-                aria-expanded={isOpen}
-                onClick={() => disclosures.toggleItem(index)}
-              >
-                <span className="overview-list__number" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <span className="overview-list__title">{service.title}</span>
-                <span className="overview-list__toggle" aria-hidden="true" />
-              </button>
-              <div
-                className="overview-list__content disclosure-content"
-                id={contentId}
-                aria-hidden={!isOpen}
-              >
-                <div><p>{service.description}</p></div>
+            <li className="overview-list__item" key={service.title}>
+              <div className={`overview-list__details${isOpen ? ' is-open' : ''}`}>
+                <button
+                  className="overview-list__summary disclosure-trigger"
+                  type="button"
+                  aria-controls={contentId}
+                  aria-expanded={isOpen}
+                  onClick={() => disclosures.toggleItem(index)}
+                >
+                  <span className="overview-list__number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className="overview-list__title">{service.title}</span>
+                  <span className="overview-list__toggle" aria-hidden="true" />
+                </button>
+                <div
+                  className="overview-list__content disclosure-content"
+                  id={contentId}
+                  aria-hidden={!isOpen}
+                >
+                  <div>
+                    <p>{service.description}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-          </li>
+            </li>
           )
         })}
       </ol>

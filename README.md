@@ -36,6 +36,8 @@ Vite prints the local development URL after startup.
 npm run dev        # Start the development server
 npm run build      # Type-check, build, prerender, and validate SEO output
 npm run preview    # Preview the production build locally
+npm run format     # Format source code and configuration
+npm run format:check # Check formatting without changing files
 npm run lint       # Run ESLint
 npm test           # Run the test suite once
 npm run test:watch # Run tests in watch mode
@@ -45,10 +47,15 @@ npm run seo:generate # Regenerate robots.txt and sitemap.xml
 Before publishing:
 
 ```bash
+npm run format:check
 npm run lint
 npm test
 npm run build
 ```
+
+Formatting uses the pinned Prettier version and the shared settings in
+`.prettierrc.json`. Run `npm run format` after editing files; CI checks the same
+rules. Generated output, public assets, and the npm lockfile are excluded.
 
 ## Project structure
 

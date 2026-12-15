@@ -19,14 +19,28 @@ export function ProjectNavigation({ nextProject, page, previousProject }: Projec
   return (
     <nav className="project-detail__navigation" aria-label={page.projectNavigationLabel}>
       {previousProject ? (
-        <Link className="project-detail__navigation-link project-detail__navigation-link--previous" to={localizePath(`/projects/${previousProject.slug}`, language)}>
+        <Link
+          className="project-detail__navigation-link project-detail__navigation-link--previous"
+          to={localizePath(`/projects/${previousProject.slug}`, language)}
+        >
           <ArrowLeft aria-hidden="true" />
-          <span><small>{page.previousProjectLabel}</small><strong>{previousProject.title}</strong></span>
+          <span>
+            <small>{page.previousProjectLabel}</small>
+            <strong>{previousProject.title}</strong>
+          </span>
         </Link>
-      ) : <span />}
+      ) : (
+        <span />
+      )}
       {nextProject && (
-        <Link className="project-detail__navigation-link project-detail__navigation-link--next" to={localizePath(`/projects/${nextProject.slug}`, language)}>
-          <span><small>{page.nextProjectLabel}</small><strong>{nextProject.title}</strong></span>
+        <Link
+          className="project-detail__navigation-link project-detail__navigation-link--next"
+          to={localizePath(`/projects/${nextProject.slug}`, language)}
+        >
+          <span>
+            <small>{page.nextProjectLabel}</small>
+            <strong>{nextProject.title}</strong>
+          </span>
           <ArrowRight aria-hidden="true" />
         </Link>
       )}
