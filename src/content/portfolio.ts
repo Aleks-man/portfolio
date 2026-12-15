@@ -36,3 +36,6 @@ export type PortfolioContent = (typeof content)[Language]
 export type StackIconId = PortfolioContent['stack']['groups'][number]['id']
 export type ProcessIconId = PortfolioContent['process']['steps'][number]['id']
 export type ServiceIconId = PortfolioContent['servicesPage']['items'][number]['id']
+
+export type PortfolioProject = PortfolioContent['projects']['items'][number]
+export type ProjectPageContent = PortfolioContent['projects']['page']

@@ -1,16 +1,13 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { PortfolioContent } from '../../content/portfolio'
+import type { PortfolioProject, ProjectPageContent } from '../../content/portfolio'
 import { localizePath } from '../../routing/localizedRoutes'
 import { useCurrentLanguage } from '../../routing/useCurrentLanguage'
 
-type Project = PortfolioContent['projects']['items'][number]
-type ProjectPage = PortfolioContent['projects']['page']
-
 type ProjectNavigationProps = {
-  nextProject: Project | null
-  page: ProjectPage
-  previousProject: Project | null
+  nextProject: PortfolioProject | null
+  page: ProjectPageContent
+  previousProject: PortfolioProject | null
 }
 
 export function ProjectNavigation({ nextProject, page, previousProject }: ProjectNavigationProps) {

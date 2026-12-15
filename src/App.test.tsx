@@ -106,20 +106,25 @@ describe('App', () => {
         name: "Gentleman's Room",
       }),
     ).toBeInTheDocument()
-    expect(document.title).toBe("Gentleman's Room — Manuylov Studio")
-    expect(document.querySelector('meta[property="og:type"]')).toHaveAttribute('content', 'article')
-    expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute(
-      'content',
-      "Gentleman's Room — Manuylov Studio",
-    )
-    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      'https://manuylov.com/projects/gentlemans-room/',
-    )
-    expect(document.querySelector('link[hreflang="en"]')).toHaveAttribute(
-      'href',
-      'https://manuylov.com/en/projects/gentlemans-room/',
-    )
+    await waitFor(() => {
+      expect(document.title).toBe("Gentleman's Room — Manuylov Studio")
+      expect(document.querySelector('meta[property="og:type"]')).toHaveAttribute(
+        'content',
+        'article',
+      )
+      expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute(
+        'content',
+        "Gentleman's Room — Manuylov Studio",
+      )
+      expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        'https://manuylov.com/projects/gentlemans-room/',
+      )
+      expect(document.querySelector('link[hreflang="en"]')).toHaveAttribute(
+        'href',
+        'https://manuylov.com/en/projects/gentlemans-room/',
+      )
+    })
   })
 
   it('copies a project link instead of opening native sharing on desktop', async () => {
