@@ -1,12 +1,8 @@
-import { ProjectImage } from '../components/projects/ProjectImage'
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ProjectCard } from '../components/projects/ProjectCard'
 import { ProjectLightbox } from '../components/projects/ProjectLightbox'
 import type { PortfolioContent } from '../content/portfolio'
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata'
 import { useLightbox } from '../hooks/useLightbox'
-import { localizePath } from '../routing/localizedRoutes'
-import { useCurrentLanguage } from '../routing/useCurrentLanguage'
 import '../styles/projects-page.css'
 
 type ProjectsPageProps = {
@@ -18,7 +14,6 @@ export function ProjectsPage({ portfolio, preloadProjectDetailPage }: ProjectsPa
   const { projects } = portfolio
   const additionalWorkImages = projects.more.items.map((item) => item.image)
   const lightbox = useLightbox()
-  const language = useCurrentLanguage()
 
   useDocumentMetadata(portfolio)
 
@@ -33,50 +28,13 @@ export function ProjectsPage({ portfolio, preloadProjectDetailPage }: ProjectsPa
 
         <section className="project-index" aria-label={projects.page.kicker}>
           {projects.items.map((project, index) => (
-            <article
-              className="project-index__card"
+            <ProjectCard
               key={project.slug}
-              onFocus={preloadProjectDetailPage}
-              onPointerDown={preloadProjectDetailPage}
-              onPointerEnter={preloadProjectDetailPage}
-            >
-              <div className="project-index__visual">
-                <ProjectImage
-                  image={project.cover}
-                  thumbnail={project.thumbnail}
-                  thumbnailSmall={project.thumbnailSmall}
-                  loading={index ? 'lazy' : 'eager'}
-                />
-              </div>
-              <div className="project-index__body">
-                <div className="project-index__meta">
-                  <span>{project.type}</span>
-                  <span>{project.status}</span>
-                </div>
-                <h2>
-                  <Link
-                    className="project-index__card-link"
-                    to={localizePath(`/projects/${project.slug}`, language)}
-                  >
-                    {project.title}
-                  </Link>
-                </h2>
-                <p className="project-index__challenge">{project.challenge}</p>
-                <div className="project-index__result">
-                  <span>{projects.page.resultLabel}</span>
-                  <p>{project.result}</p>
-                </div>
-                <div className="tags">
-                  {project.stack.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-                <span className="project-index__link" aria-hidden="true">
-                  {projects.page.detailsAction}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </span>
-              </div>
-            </article>
+              project={project}
+              index={index}
+              labels={projects.page}
+              preloadProjectDetailPage={preloadProjectDetailPage}
+            />
           ))}
         </section>
 

@@ -1,3 +1,4 @@
+import { ProjectTags } from './ProjectTags'
 import { DemoAccess } from './DemoAccess'
 import { ProjectShareButton } from './ProjectShareButton'
 import type { PortfolioProject, ProjectPageContent } from '../../content/portfolio'
@@ -39,11 +40,7 @@ export function ProjectSummary({ project, page, challengeLabel }: ProjectSummary
             <li key={feature}>{feature}</li>
           ))}
         </ul>
-        <div className="tags">
-          {project.stack.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
+        <ProjectTags items={project.stack} />
         <div className="project-detail__actions">
           <ProjectShareButton title={project.title} labels={page} />
         </div>
