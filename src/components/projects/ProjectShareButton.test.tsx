@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectShareButton } from './ProjectShareButton'
+import { englishContent } from '../../content/portfolio.en'
 
-const labels = { shareText: 'Project', shareAction: 'Share', shareCopied: 'Copied' }
+const labels = englishContent.projects.page
 
 const navigatorDescriptors = Object.fromEntries(
   ['share', 'canShare', 'clipboard'].map((key) => [
@@ -37,11 +38,11 @@ describe('ProjectShareButton', () => {
   it('uses native sharing on touch devices', async () => {
     const { share, copy } = setupNativeShare()
     share.mockResolvedValue(undefined)
-    fireEvent.click(screen.getByRole('button', { name: 'Share' }))
+    fireEvent.click(screen.getByRole('button', { name: labels.shareAction }))
     await waitFor(() =>
       expect(share).toHaveBeenCalledWith({
         title: 'Example',
-        text: 'Project «Example»',
+        text: `${labels.shareText} «Example»`,
         url: window.location.href,
       }),
     )
@@ -51,17 +52,17 @@ describe('ProjectShareButton', () => {
   it('does not copy the URL when the user cancels sharing', async () => {
     const { share, copy } = setupNativeShare()
     share.mockRejectedValue(new DOMException('Cancelled', 'AbortError'))
-    fireEvent.click(screen.getByRole('button', { name: 'Share' }))
+    fireEvent.click(screen.getByRole('button', { name: labels.shareAction }))
     await waitFor(() => expect(share).toHaveBeenCalled())
     expect(copy).not.toHaveBeenCalled()
-    expect(screen.getByRole('button', { name: 'Share' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: labels.shareAction })).toBeInTheDocument()
   })
 
   it('copies the URL if native sharing fails', async () => {
     const { share, copy } = setupNativeShare()
     share.mockRejectedValue(new Error('Unavailable'))
-    fireEvent.click(screen.getByRole('button', { name: 'Share' }))
-    expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: labels.shareAction }))
+    expect(await screen.findByRole('button', { name: labels.shareCopied })).toBeInTheDocument()
     expect(copy).toHaveBeenCalledWith(window.location.href)
   })
 })
