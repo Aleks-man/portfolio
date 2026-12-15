@@ -1,4 +1,6 @@
-import { useEffect, useId, useRef, useState, type AnimationEvent, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
+import { useMobileMenu } from '../hooks/useMobileMenu'
+import { LanguageToggle } from './navigation/LanguageToggle'
 import { Menu, MessageCircle, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import type { Language, PortfolioContent } from '../content/portfolio'
@@ -12,39 +14,20 @@ type NavigationProps = {
   onLanguageChange: (language: Language) => void
 }
 
-type LanguageToggleProps = Pick<NavigationProps, 'currentLanguage' | 'onLanguageChange'> & {
-  label: string
-}
-
-const languages: Language[] = ['ru', 'en']
-
-function LanguageToggle({ currentLanguage, label, onLanguageChange }: LanguageToggleProps) {
-  return (
-    <div className="language-toggle" aria-label={label} role="group">
-      {languages.map((language) => (
-        <button
-          className={language === currentLanguage ? 'is-active' : ''}
-          key={language}
-          type="button"
-          onClick={() => onLanguageChange(language)}
-          aria-pressed={language === currentLanguage}
-        >
-          {language.toUpperCase()}
-        </button>
-      ))}
-    </div>
-  )
-}
-
 export function Navigation({ currentLanguage, nav, projects, onLanguageChange }: NavigationProps) {
   const location = useLocation()
   const navigate = useNavigate()
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isMenuRendered, setIsMenuRendered] = useState(false)
+  const {
+    isOpen: isMenuOpen,
+    isRendered: isMenuRendered,
+    buttonRef: menuButtonRef,
+    menuRef: mobileMenuRef,
+    menuId,
+    toggle: toggleMenu,
+    close: closeMenu,
+    handleAnimationEnd: handleMenuAnimationEnd,
+  } = useMobileMenu()
   const [visibleIndicatorPath, setVisibleIndicatorPath] = useState<string | null>(null)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const mobileMenuRef = useRef<HTMLDivElement>(null)
-  const menuId = useId()
   const menuLabel = isMenuOpen
     ? currentLanguage === 'ru'
       ? 'Закрыть меню'
@@ -93,55 +76,11 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
     return () => observer.disconnect()
   }, [currentProject, location.pathname])
 
-  useEffect(() => {
-    if (!isMenuOpen) return
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false)
-    }
-
-    const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target
-      if (!(target instanceof Node)) return
-      if (mobileMenuRef.current?.contains(target)) return
-      if (menuButtonRef.current?.contains(target)) return
-
-      setIsMenuOpen(false)
-    }
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
-    document.addEventListener('pointerdown', handlePointerDown, true)
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-      document.removeEventListener('pointerdown', handlePointerDown, true)
-    }
-  }, [isMenuOpen])
-
-  const toggleMenu = () => {
-    if (isMenuOpen) {
-      setIsMenuOpen(false)
-      return
-    }
-
-    setIsMenuRendered(true)
-    setIsMenuOpen(true)
-  }
-
-  const handleMenuAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (!isMenuOpen && event.animationName === 'nav-menu-exit') {
-      setIsMenuRendered(false)
-    }
-  }
-
   const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return
 
-    setIsMenuOpen(false)
+    closeMenu()
     if (currentPath !== '/' || location.hash) return
 
     event.preventDefault()
@@ -150,8 +89,8 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
   }
 
-  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>, closeMenu = false) => {
-    if (closeMenu) setIsMenuOpen(false)
+  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>, shouldCloseMenu = false) => {
+    if (shouldCloseMenu) closeMenu()
     if (currentPath !== '/') return
 
     event.preventDefault()
@@ -165,14 +104,14 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
     })
   }
 
-  const renderLinks = (closeMenu = false) =>
+  const renderLinks = (shouldCloseMenu = false) =>
     nav.links.map((link) => (
       <NavLink
         className={({ isActive }) => (isActive ? 'is-active' : undefined)}
         end={link.href === '/'}
         key={link.href}
         to={localizePath(link.href, currentLanguage)}
-        onClick={closeMenu ? () => setIsMenuOpen(false) : undefined}
+        onClick={shouldCloseMenu ? closeMenu : undefined}
       >
         {link.label}
       </NavLink>
@@ -271,7 +210,7 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
             type="button"
             aria-label={menuLabel}
             tabIndex={isMenuOpen ? 0 : -1}
-            onClick={() => setIsMenuOpen(false)}
+            onClick={closeMenu}
           />
         </>
       )}
