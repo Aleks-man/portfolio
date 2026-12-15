@@ -132,6 +132,18 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
     }
   }
 
+  const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    setIsMenuOpen(false)
+    if (currentPath !== '/' || location.hash) return
+
+    event.preventDefault()
+    if (location.search) navigate(localizePath('/', currentLanguage), { replace: true })
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
+  }
+
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>, closeMenu = false) => {
     if (closeMenu) setIsMenuOpen(false)
     if (currentPath !== '/') return
@@ -162,7 +174,12 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
 
   return (
     <nav className="nav" aria-label={nav.aria}>
-      <Link className="nav__brand" to={localizePath('/', currentLanguage)} aria-label="Manuylov Studio">
+      <Link
+        className="nav__brand"
+        to={localizePath('/', currentLanguage)}
+        aria-label="Manuylov Studio"
+        onClick={handleBrandClick}
+      >
         <BrandLogo className="nav__logo" />
       </Link>
 
