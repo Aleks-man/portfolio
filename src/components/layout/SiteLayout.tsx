@@ -30,6 +30,13 @@ export function SiteLayout({
 
   return (
     <div className="site-shell" lang={currentLanguage}>
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={() => document.getElementById('main-content')?.focus({ preventScroll: true })}
+      >
+        {portfolio.nav.skipToContent}
+      </a>
       <header className={`site-header${isHeaderScrolled ? ' is-scrolled' : ''}`}>
         <Navigation
           currentLanguage={currentLanguage}
@@ -38,7 +45,9 @@ export function SiteLayout({
           onLanguageChange={onLanguageChange}
         />
       </header>
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <PageFooter footer={portfolio.footer} contact={portfolio.contact} />
       <BackToTopButton label={portfolio.footer.top} />
       <SeasonalSnow />

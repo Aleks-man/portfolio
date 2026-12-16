@@ -7,6 +7,7 @@ export const englishContent = {
     role: 'Fullstack Developer',
   },
   nav: {
+    skipToContent: 'Skip to content',
     aria: 'Primary navigation',
     links: [
       { label: 'Home', href: '/' },

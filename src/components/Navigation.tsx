@@ -209,7 +209,7 @@ export function Navigation({ currentLanguage, nav, projects, onLanguageChange }:
             className={`nav__backdrop ${isMenuOpen ? 'is-open' : 'is-closing'}`}
             type="button"
             aria-label={menuLabel}
-            tabIndex={isMenuOpen ? 0 : -1}
+            tabIndex={-1}
             onClick={closeMenu}
           />
         </>

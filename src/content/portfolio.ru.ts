@@ -7,6 +7,7 @@ export const russianContent = {
     role: 'Fullstack разработчик',
   },
   nav: {
+    skipToContent: 'Перейти к содержимому',
     aria: 'Основная навигация',
     links: [
       { label: 'Главная', href: '/' },
