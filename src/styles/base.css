@@ -32,3 +32,21 @@
     animation: none;
   }
 }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--pill);
+  color: var(--white);
+  background: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
