@@ -199,7 +199,7 @@
     pointer-events: none;
     transform: translateY(4px);
     transition:
-      opacity 240ms ease,
+      opacity var(--duration-base) ease,
       transform 280ms var(--ease-standard);
   }
 
@@ -282,12 +282,12 @@
   }
 
   .nav__mobile.is-open {
-    animation: nav-menu-enter 320ms var(--ease-standard) both;
+    animation: nav-menu-enter var(--duration-menu-enter) var(--ease-standard) both;
   }
 
   .nav__mobile.is-closing {
     pointer-events: none;
-    animation: nav-menu-exit 260ms ease-in both;
+    animation: nav-menu-exit var(--duration-menu-exit) ease-in both;
   }
 
   .nav__mobile-links {
@@ -393,12 +393,12 @@
   }
 
   .nav__backdrop.is-open {
-    animation: nav-backdrop-enter 320ms ease both;
+    animation: nav-backdrop-enter var(--duration-menu-enter) ease both;
   }
 
   .nav__backdrop.is-closing {
     pointer-events: none;
-    animation: nav-backdrop-exit 260ms ease-in both;
+    animation: nav-backdrop-exit var(--duration-menu-exit) ease-in both;
   }
 
   .footer {

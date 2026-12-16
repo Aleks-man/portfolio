@@ -43,8 +43,11 @@
   --surface: #ffffff;
   --surface-soft: #f7f7f3;
   --surface-warm: #f1efe8;
+  --surface-sand: #f6f2ea;
+  --surface-mint: #edf6f4;
   --line: #dfe3df;
   --line-warm: #dedbd1;
+  --scrollbar-thumb: #78a99f;
   --dark: var(--ink);
   --dark-deep: #0c0f0e;
   --white: var(--surface);
@@ -81,6 +84,10 @@
   --duration-fast: 160ms;
   --duration-base: 240ms;
   --duration-card: 420ms;
+  --duration-card-shadow: 380ms;
+  --duration-project-preview: 650ms;
+  --duration-menu-enter: 320ms;
+  --duration-menu-exit: 260ms;
   --disclosure-duration: 500ms;
   --disclosure-fade-duration: 300ms;
   --disclosure-ease: cubic-bezier(0.4, 0, 0.2, 1);

@@ -15,7 +15,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
-  scrollbar-color: #78a99f var(--surface-warm);
+  scrollbar-color: var(--scrollbar-thumb) var(--surface-warm);
 }
 
 ::-webkit-scrollbar {
@@ -27,7 +27,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #78a99f;
+  background: var(--scrollbar-thumb);
   border: 3px solid var(--surface-warm);
   border-radius: var(--pill);
 }

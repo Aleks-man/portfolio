@@ -113,7 +113,7 @@
         transparent 100%
       )
       top / 100% var(--home-background-blend) no-repeat,
-    linear-gradient(135deg, #ffffff 0%, #faf8f3 100%);
+    linear-gradient(135deg, var(--surface) 0%, #faf8f3 100%);
 }
 
 .project-showcase {
@@ -159,7 +159,7 @@
   text-decoration: none;
   transition:
     transform var(--duration-card) var(--ease-standard),
-    box-shadow 380ms ease,
+    box-shadow var(--duration-card-shadow) ease,
     border-color var(--duration-fast) ease;
 }
 
@@ -259,7 +259,7 @@
   height: auto;
   object-fit: contain;
   object-position: center;
-  transition: transform 650ms var(--ease-standard);
+  transition: transform var(--duration-project-preview) var(--ease-standard);
 }
 
 @media (hover: hover) and (pointer: fine) {

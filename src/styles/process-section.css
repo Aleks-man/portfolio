@@ -7,7 +7,7 @@
     linear-gradient(rgba(114, 219, 201, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(114, 219, 201, 0.045) 1px, transparent 1px),
     radial-gradient(circle at 78% 18%, rgba(38, 153, 135, 0.24), transparent 30%),
-    linear-gradient(135deg, #111716 0%, #0c0f0e 72%);
+    linear-gradient(135deg, #111716 0%, var(--dark-deep) 72%);
   background-size:
     54px 54px,
     54px 54px,
