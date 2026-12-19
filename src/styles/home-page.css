@@ -206,8 +206,9 @@
 
 .project-case__meta {
   margin-bottom: 20px;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
   gap: 8px 14px;
   color: var(--muted-2);
   font-size: var(--text-xs);
@@ -217,6 +218,7 @@
 }
 
 .project-case__meta span:last-child {
+  grid-column: 2;
   color: var(--coral-dark);
 }
 
